@@ -201,8 +201,8 @@ object QrBitmapRenderer {
     }
 
     private fun drawCenterLogo(canvas: Canvas, qrSize: Int, logo: Bitmap, bgColor: Int, fgColor: Int) {
-        val boxSize = qrSize * 0.20f
-        val pad = qrSize * 0.018f
+        val boxSize = qrSize * 0.16f
+        val pad = qrSize * 0.012f
         val cx = qrSize * 0.5f
         val cy = qrSize * 0.5f
 
@@ -228,8 +228,8 @@ object QrBitmapRenderer {
     }
 
     private fun drawCenterBadge(canvas: Canvas, qrSize: Int, badge: String, fgColor: Int, bgColor: Int) {
-        val maxW = qrSize * 0.25f
-        val boxH = qrSize * 0.115f
+        val maxW = qrSize * 0.19f
+        val boxH = qrSize * 0.092f
         val cx = qrSize * 0.5f
         val cy = qrSize * 0.5f
 

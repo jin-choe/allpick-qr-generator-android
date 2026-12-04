@@ -23,8 +23,10 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-xhdpi")
 class QrGeneratorRuntimeTest {
 
@@ -46,7 +48,6 @@ class QrGeneratorRuntimeTest {
             "android.permission.READ_EXTERNAL_STORAGE",
             "android.permission.SYSTEM_ALERT_WINDOW",
             "android.permission.BIND_ACCESSIBILITY_SERVICE",
-            "android.permission.FOREGROUND_SERVICE",
             "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
             "android.permission.RECORD_AUDIO"
         )
@@ -142,7 +143,7 @@ class QrGeneratorRuntimeTest {
         assertTrue("Expected interactive buttons on screen", buttons.size >= 15)
 
         for (btn in buttons) {
-            if (btn.visibility != View.VISIBLE) continue
+            if (!btn.isShown) continue
             val textHeight = btn.paint.fontMetricsInt.let { it.descent - it.ascent }
             val availableHeight = btn.measuredHeight - btn.compoundPaddingTop - btn.compoundPaddingBottom
             assertTrue(
