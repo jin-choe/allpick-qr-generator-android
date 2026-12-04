@@ -117,6 +117,7 @@ class MainActivity : AppCompatActivity() {
 
         setupBannerAd()
         AdManager.preloadInterstitial(this)
+        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {

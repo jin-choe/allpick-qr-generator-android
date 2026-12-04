@@ -1216,6 +1216,15 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Cross-Promo Other Allpick Apps -->
+            <LinearLayout
+                android:id="@+id/crossPromoContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <!-- Footer Links -->
             <LinearLayout
                 android:layout_width="match_parent"
