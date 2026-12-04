@@ -1,0 +1,137 @@
+name: Build Android QR Generator & Release
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Prepare release signing keystore
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          KS_PATH="${RUNNER_TEMP}/allpick-qr-release.p12"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$KS_PATH"
+            echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
+            echo "store_pass=$STORE_PASS" >> $GITHUB_OUTPUT
+            echo "key_alias=$KEY_ALIAS" >> $GITHUB_OUTPUT
+            echo "key_pass=$KEY_PASS" >> $GITHUB_OUTPUT
+          else
+            keytool -genkeypair -v \
+              -keystore "$KS_PATH" \
+              -storetype PKCS12 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias allpick_qr \
+              -storepass allpick2026 \
+              -keypass allpick2026 \
+              -dname "CN=Allpick QR Generator, O=Allpick, C=KR"
+            echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
+            echo "store_pass=allpick2026" >> $GITHUB_OUTPUT
+            echo "key_alias=allpick_qr" >> $GITHUB_OUTPUT
+            echo "key_pass=allpick2026" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run Robolectric Runtime & QR Tests + Build Signed APK/AAB
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ steps.signing.outputs.ks_path }}
+          RELEASE_STORE_PASSWORD: ${{ steps.signing.outputs.store_pass }}
+          RELEASE_KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          RELEASE_KEY_PASSWORD: ${{ steps.signing.outputs.key_pass }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+        run: |
+          gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Verify Built Release APK Manifest & Signature
+        run: |
+          BUILD_TOOLS_DIR=$(find "${ANDROID_HOME}/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+          APK="app/build/outputs/apk/release/app-release.apk"
+
+          MANIFEST_DUMP=$("$BUILD_TOOLS_DIR/aapt2" dump xmltree "$APK" --file AndroidManifest.xml)
+          echo "$MANIFEST_DUMP" | grep -E "APPLICATION_ID|AD_ID|MainActivity"
+          if ! echo "$MANIFEST_DUMP" | grep -q "com.google.android.gms.ads.APPLICATION_ID"; then
+            echo "ERROR: AdMob APPLICATION_ID missing from built APK!"
+            exit 1
+          fi
+
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK"
+          echo "RELEASE APK MANIFEST & SIGNATURE CHECK PASSED!"
+
+      - name: Package release artifacts & SHA-256
+        id: pkg
+        run: |
+          mkdir -p release-assets
+          TAG="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            TAG="1.0.0"
+          fi
+          cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickQRGenerator-v${TAG}.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickQRGenerator-v${TAG}.aab"
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release-assets
+          cat release-assets/SHA256SUMS.txt
+          echo "version=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Upload verified artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: allpick-qr-generator-android-v${{ steps.pkg.outputs.version }}
+          path: release-assets/*
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Allpick 무료 QR코드 제작기 Android ${{ github.ref_name }} (Wi-Fi · 명함 · 로고 · 고화질 PNG)
+          body: |
+            ## Allpick 무료 QR코드 제작기 Android ${{ github.ref_name }}
+
+            워터마크·만료 기간·유료 구독 없는 **100% 무료 고화질 QR코드 제작 스튜디오**입니다.
+            *(CI 자동 검수 통과: Robolectric 실제 기동 & 1.3배 큰 글꼴 무잘림 테스트 + ZXing QR 인코딩/디코딩 검증 + `aapt2` 매니페스트 검증 + `apksigner` 서명 검증)*
+
+            ### 주요 기능
+            - **7가지 실전 QR 유형:** URL 링크 · **Wi-Fi 자동 연결** · **명함(vCard)** · 전화 · 문자(SMS) · 이메일 · 자유 텍스트
+            - **프로급 디자인 커스터마이징:** 6가지 브랜드 컬러 프리셋 · 사각/둥근/원형 도트 스타일 · 오류 복원율(L/M/Q/H) · 중앙 텍스트 배지 또는 갤러리 로고 사진 삽입 · 하단 안내 카드 문구
+            - **최대 2048×2048 고화질 PNG 저장 & 원탭 공유:** 갤러리(`Pictures/AllpickQR`) 바로 저장, 카카오톡/인쇄 공유
+            - **내 QR 보관함 & 내장 QR 스캐너:** 최근 만든 QR 자동 보관·재편집, 구글 코드 스캐너로 QR 즉시 읽기
+            - **개인정보 안심 로컬 처리:** QR 생성·보관 100% 기기 로컬 처리 (민감 권한 요구 없음)
+
+            ### 다운로드
+            - **안드로이드 폰 바로 설치용:** `AllpickQRGenerator-v${{ steps.pkg.outputs.version }}.apk`
+            - **Google Play 스토어 등록용:** `AllpickQRGenerator-v${{ steps.pkg.outputs.version }}.aab`
+
+            🌐 공식 웹사이트 & PC 웹 QR 생성기: https://tools.allpick.org/qr-generator/
+          files: |
+            release-assets/*.apk
+            release-assets/*.aab
+            release-assets/SHA256SUMS.txt

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="header_dark">#0F172A</color>
+    <color name="bg_page">#F1F5F9</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="border_subtle">#E2E8F0</color>
+    <color name="primary_indigo">#4F46E5</color>
+    <color name="primary_indigo_dark">#3730A3</color>
+    <color name="accent_emerald">#059669</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#334155</color>
+    <color name="text_muted">#64748B</color>
+</resources>

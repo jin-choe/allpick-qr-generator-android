@@ -1,0 +1,186 @@
+package org.allpick.qrgenerator
+
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageView
+import androidx.test.core.app.ApplicationProvider
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.DecodeHintType
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.common.HybridBinarizer
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w360dp-h800dp-xhdpi")
+class QrGeneratorRuntimeTest {
+
+    @Test
+    fun manifest_hasAdMobAndZeroSensitivePermissions() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val pm = ctx.packageManager
+        val pkgInfo = pm.getPackageInfo(ctx.packageName, PackageManager.GET_PERMISSIONS)
+        val perms = pkgInfo.requestedPermissions?.toSet().orEmpty()
+
+        assertTrue("AD_ID permission must be declared", perms.contains("com.google.android.gms.permission.AD_ID"))
+        assertTrue("INTERNET permission must be declared", perms.contains(android.Manifest.permission.INTERNET))
+
+        // Zero sensitive permissions required!
+        val forbidden = listOf(
+            "android.permission.CAMERA",
+            "android.permission.READ_MEDIA_IMAGES",
+            "android.permission.READ_MEDIA_VIDEO",
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.BIND_ACCESSIBILITY_SERVICE",
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+            "android.permission.RECORD_AUDIO"
+        )
+        for (p in forbidden) {
+            assertFalse("Sensitive permission must NOT be declared: $p", perms.contains(p))
+        }
+
+        val appInfo = pm.getApplicationInfo(ctx.packageName, PackageManager.GET_META_DATA)
+        val appId = appInfo.metaData?.getString("com.google.android.gms.ads.APPLICATION_ID").orEmpty()
+        assertTrue("AdMob APPLICATION_ID meta-data must start with ca-app-pub-", appId.startsWith("ca-app-pub-"))
+    }
+
+    @Test
+    fun payloadBuilder_formatsAll7TypesAccurately() {
+        assertEquals("https://allpick.org", QrPayloadBuilder.buildUrl("allpick.org"))
+        assertEquals("https://tools.allpick.org/qr-generator/", QrPayloadBuilder.buildUrl("https://tools.allpick.org/qr-generator/"))
+
+        assertEquals(
+            "WIFI:T:WPA;S:Cafe\\;WiFi;P:pass\\:1234;H:true;;",
+            QrPayloadBuilder.buildWifi("Cafe;WiFi", "pass:1234", WifiSecurity.WPA, hidden = true)
+        )
+        assertEquals(
+            "WIFI:T:nopass;S:OpenNet;P:;H:false;;",
+            QrPayloadBuilder.buildWifi("OpenNet", "ignored", WifiSecurity.NOPASS, hidden = false)
+        )
+
+        val vcard = QrPayloadBuilder.buildVCard("홍길동", "010-1234-5678", "test@allpick.org", "Allpick", "대표", "allpick.org")
+        assertTrue(vcard.contains("BEGIN:VCARD"))
+        assertTrue(vcard.contains("FN:홍길동"))
+        assertTrue(vcard.contains("TEL;TYPE=CELL:010-1234-5678"))
+        assertTrue(vcard.contains("URL:https://allpick.org"))
+        assertTrue(vcard.endsWith("END:VCARD"))
+
+        assertEquals("tel:010-1111-2222", QrPayloadBuilder.buildPhone("010-1111-2222"))
+        assertEquals("SMSTO:010-1111-2222:안녕하세요", QrPayloadBuilder.buildSms("010-1111-2222", "안녕하세요"))
+        assertEquals(
+            "mailto:hi@allpick.org?subject=Hello%20QR",
+            QrPayloadBuilder.buildEmail("hi@allpick.org", "Hello QR", "")
+        )
+        assertEquals("무료 QR 코드", QrPayloadBuilder.buildText("  무료 QR 코드  "))
+    }
+
+    @Test
+    fun renderer_roundtripDecodesExactPayload_plainAndBranded() {
+        val urlPayload = "https://tools.allpick.org/qr-generator/"
+        val plainBmp = QrBitmapRenderer.render(
+            QrRenderOptions(
+                payload = urlPayload,
+                sizePx = 512,
+                fgColor = Color.parseColor("#0F172A"),
+                bgColor = Color.WHITE,
+                dotStyle = DotStyle.SQUARE,
+                eccLevel = EccLevel.M
+            )
+        )
+        assertEquals(512, plainBmp.width)
+        assertEquals(512, plainBmp.height)
+        assertEquals(urlPayload, decodeQrBitmap(plainBmp))
+
+        val wifiPayload = QrPayloadBuilder.buildWifi("AllpickGuest", "allpick2026", WifiSecurity.WPA, false)
+        val brandedBmp = QrBitmapRenderer.render(
+            QrRenderOptions(
+                payload = wifiPayload,
+                sizePx = 640,
+                fgColor = Color.parseColor("#3730A3"),
+                bgColor = Color.WHITE,
+                dotStyle = DotStyle.ROUNDED,
+                eccLevel = EccLevel.M,
+                centerBadgeText = "Wi-Fi",
+                bottomCaption = "무료 와이파이 연결"
+            )
+        )
+        assertTrue("Bottom caption must expand height", brandedBmp.height > brandedBmp.width)
+        // Crop top QR square and verify ZXing still decodes it cleanly with center badge!
+        val qrSquare = Bitmap.createBitmap(brandedBmp, 0, 0, brandedBmp.width, brandedBmp.width)
+        assertEquals(wifiPayload, decodeQrBitmap(qrSquare))
+    }
+
+    @Test
+    fun mainActivity_launchesWith130FontScale_zeroButtonClipping() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+
+        val root = activity.findViewById<ViewGroup>(android.R.id.content)
+        val widthSpec = View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY)
+        val heightSpec = View.MeasureSpec.makeMeasureSpec(1600, View.MeasureSpec.EXACTLY)
+        root.measure(widthSpec, heightSpec)
+        root.layout(0, 0, 720, 1600)
+
+        val buttons = mutableListOf<Button>()
+        collectButtons(root, buttons)
+        assertTrue("Expected interactive buttons on screen", buttons.size >= 15)
+
+        for (btn in buttons) {
+            if (btn.visibility != View.VISIBLE) continue
+            val textHeight = btn.paint.fontMetricsInt.let { it.descent - it.ascent }
+            val availableHeight = btn.measuredHeight - btn.compoundPaddingTop - btn.compoundPaddingBottom
+            assertTrue(
+                "Button '${btn.text}' vertically clips at 1.3x fontScale (avail=$availableHeight, text=$textHeight)",
+                availableHeight >= textHeight - 2
+            )
+        }
+
+        // Switch to Wi-Fi tab and verify panel toggles cleanly
+        activity.findViewById<View>(R.id.btnTypeWifi).performClick()
+        assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.panelWifi).visibility)
+        assertEquals(View.GONE, activity.findViewById<View>(R.id.panelUrl).visibility)
+
+        val preview = activity.findViewById<ImageView>(R.id.ivQrPreview)
+        assertNotNull(preview)
+    }
+
+    private fun collectButtons(view: View, out: MutableList<Button>) {
+        if (view is Button) {
+            out.add(view)
+        } else if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                collectButtons(view.getChildAt(i), out)
+            }
+        }
+    }
+
+    private fun decodeQrBitmap(bmp: Bitmap): String {
+        val w = bmp.width
+        val h = bmp.height
+        val pixels = IntArray(w * h)
+        bmp.getPixels(pixels, 0, w, 0, 0, w, h)
+        val source = RGBLuminanceSource(w, h, pixels)
+        val binary = BinaryBitmap(HybridBinarizer(source))
+        val hints = mapOf(
+            DecodeHintType.CHARACTER_SET to "UTF-8",
+            DecodeHintType.TRY_HARDER to true
+        )
+        return MultiFormatReader().decode(binary, hints).text
+    }
+}
