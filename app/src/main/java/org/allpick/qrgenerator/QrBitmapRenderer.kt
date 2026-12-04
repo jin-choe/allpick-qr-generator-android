@@ -174,22 +174,22 @@ object QrBitmapRenderer {
         mod: Float,
         fgColor: Int,
         bgColor: Int,
-        style: DotStyle
+        dotStyle: DotStyle
     ) {
         val fgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = fgColor; style = Paint.Style.FILL }
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bgColor; style = Paint.Style.FILL }
 
-        val outerR = when (style) {
+        val outerR = when (dotStyle) {
             DotStyle.SQUARE -> 0f
             DotStyle.ROUNDED -> mod * 1.35f
             DotStyle.CIRCLE -> mod * 2.1f
         }
-        val innerR = when (style) {
+        val innerR = when (dotStyle) {
             DotStyle.SQUARE -> 0f
             DotStyle.ROUNDED -> mod * 0.9f
             DotStyle.CIRCLE -> mod * 1.4f
         }
-        val coreR = when (style) {
+        val coreR = when (dotStyle) {
             DotStyle.SQUARE -> 0f
             DotStyle.ROUNDED -> mod * 0.65f
             DotStyle.CIRCLE -> mod * 1.5f
