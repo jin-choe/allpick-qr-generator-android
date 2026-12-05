@@ -1,12 +1,18 @@
 package org.allpick.qrgenerator
 
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.graphics.Insets
+import androidx.core.os.LocaleListCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
@@ -24,6 +30,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -159,6 +166,114 @@ class QrGeneratorRuntimeTest {
 
         val preview = activity.findViewById<ImageView>(R.id.ivQrPreview)
         assertNotNull(preview)
+    }
+
+    @Test
+    fun allFiveLocales_loadStringsAndLaunchMainActivityCleanly() {
+        assertEquals(
+            listOf("en", "ko", "zh", "ja", "hi"),
+            LocaleHelper.SUPPORTED_LANGUAGES.map { it.tag }
+        )
+        assertEquals("ko", LocaleHelper.normalizeTag("ko-KR"))
+        assertEquals("zh", LocaleHelper.normalizeTag("zh-Hans-CN"))
+        assertEquals("ja", LocaleHelper.normalizeTag("ja-JP"))
+        assertEquals("hi", LocaleHelper.normalizeTag("hi-IN"))
+        assertEquals("en", LocaleHelper.normalizeTag("fr-FR"))
+
+        val localeChecks = listOf(
+            Triple("en", "🌐 EN", "Save PNG"),
+            Triple("ko", "🌐 KO", "PNG 저장"),
+            Triple("zh", "🌐 中文", "保存 PNG"),
+            Triple("ja", "🌐 日本語", "PNG保存"),
+            Triple("hi", "🌐 हिन्दी", "PNG सेव")
+        )
+
+        val baseCtx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val seenAppNames = mutableSetOf<String>()
+
+        try {
+            for ((tag, expectedLangBtn, expectedSaveBtn) in localeChecks) {
+                val cfg = Configuration(baseCtx.resources.configuration)
+                cfg.setLocale(Locale.forLanguageTag(tag))
+                val localizedCtx = baseCtx.createConfigurationContext(cfg)
+
+                val appName = localizedCtx.getString(R.string.app_name)
+                assertTrue("app_name blank for $tag", appName.isNotBlank())
+                seenAppNames.add(appName)
+
+                // Verify formatted strings format cleanly in every locale
+                assertTrue(localizedCtx.getString(R.string.history_title_format, 3).contains("3"))
+                assertTrue(localizedCtx.getString(R.string.history_item_title_format, "URL", "Example").contains("Example"))
+                assertTrue(localizedCtx.getString(R.string.payload_preview_placeholder, "URL").contains("URL"))
+                assertTrue(localizedCtx.getString(R.string.payload_preview_format, "URL", "https://allpick.org").contains("allpick.org"))
+                assertTrue(localizedCtx.getString(R.string.toast_saved_gallery, 1024).contains("1024"))
+                assertTrue(localizedCtx.getString(R.string.toast_save_failed, "disk full").contains("disk full"))
+                assertTrue(localizedCtx.getString(R.string.title_wifi_format, "Guest").contains("Guest"))
+                assertTrue(localizedCtx.getString(R.string.cross_promo_title).isNotBlank())
+
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+                RuntimeEnvironment.setQualifiers("$tag-w360dp-h800dp-xhdpi")
+
+                val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+                val btnLang = activity.findViewById<Button>(R.id.btnLanguage)
+                val btnSave = activity.findViewById<Button>(R.id.btnSavePng)
+                assertNotNull("btnLanguage must exist for $tag", btnLang)
+                assertEquals("Language button label mismatch for $tag", expectedLangBtn, btnLang.text.toString())
+                assertEquals("Save button label mismatch for $tag", expectedSaveBtn, btnSave.text.toString())
+            }
+            assertEquals("All 5 locales should provide distinct app_name translations", 5, seenAppNames.size)
+        } finally {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+            RuntimeEnvironment.setQualifiers("en-w360dp-h800dp-xhdpi")
+        }
+    }
+
+    @Test
+    fun systemBarsHelper_appliesWindowInsetsWithoutCompounding() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val topHeader = activity.findViewById<View>(R.id.topHeader)
+        val mainScroll = activity.findViewById<View>(R.id.mainScroll)
+        val adBanner = activity.findViewById<View>(R.id.adBannerContainer)
+
+        val zeroInsets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.NONE)
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(topHeader, zeroInsets)
+        ViewCompat.dispatchApplyWindowInsets(mainScroll, zeroInsets)
+        ViewCompat.dispatchApplyWindowInsets(adBanner, zeroInsets)
+
+        val initialHeaderTop = topHeader.paddingTop
+        val initialHeaderLeft = topHeader.paddingLeft
+        val initialHeaderRight = topHeader.paddingRight
+        val initialScrollLeft = mainScroll.paddingLeft
+        val initialScrollRight = mainScroll.paddingRight
+        val initialScrollBottom = mainScroll.paddingBottom
+        val initialBannerLeft = adBanner.paddingLeft
+        val initialBannerRight = adBanner.paddingRight
+        val initialBannerBottom = adBanner.paddingBottom
+
+        val simulatedInsets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(12, 64, 16, 48))
+            .build()
+
+        // Dispatch multiple times to ensure padding never compounds
+        repeat(3) {
+            ViewCompat.dispatchApplyWindowInsets(topHeader, simulatedInsets)
+            ViewCompat.dispatchApplyWindowInsets(mainScroll, simulatedInsets)
+            ViewCompat.dispatchApplyWindowInsets(adBanner, simulatedInsets)
+        }
+
+        assertEquals(initialHeaderTop + 64, topHeader.paddingTop)
+        assertEquals(initialHeaderLeft + 12, topHeader.paddingLeft)
+        assertEquals(initialHeaderRight + 16, topHeader.paddingRight)
+
+        assertEquals(initialScrollLeft + 12, mainScroll.paddingLeft)
+        assertEquals(initialScrollRight + 16, mainScroll.paddingRight)
+        assertEquals(initialScrollBottom, mainScroll.paddingBottom)
+
+        assertEquals(initialBannerLeft + 12, adBanner.paddingLeft)
+        assertEquals(initialBannerRight + 16, adBanner.paddingRight)
+        assertEquals(initialBannerBottom + 48, adBanner.paddingBottom)
     }
 
     private fun collectButtons(view: View, out: MutableList<Button>) {

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QR作成</string>
+    <string name="header_title">Allpick QRスタジオ</string>
+    <string name="header_subtitle">URL · Wi-Fi · 名刺 · 高画質PNG保存</string>
+    <string name="btn_scan_qr">スキャン</string>
+    <string name="lang_button_default">🌐 日本語</string>
+    <string name="lang_dialog_title">言語を選択</string>
+    <string name="cd_language_switch">言語を切り替え</string>
+    <string name="cd_qr_preview">生成されたQRコードのプレビュー</string>
+
+    <string name="label_export_resolution">保存サイズ</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">PNG保存</string>
+    <string name="btn_share">共有</string>
+    <string name="btn_copy">コピー</string>
+
+    <string name="section_qr_type">1. QRコードの種類を選択</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">名刺</string>
+    <string name="type_phone">電話</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">メール</string>
+    <string name="type_text">テキスト</string>
+
+    <string name="hint_url">https://example.com やブログ・YouTube URL</string>
+    <string name="hint_wifi_ssid">Wi-Fi名 (SSID)</string>
+    <string name="hint_wifi_password">Wi-Fiパスワード</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">暗号なし</string>
+    <string name="wifi_hidden">非公開ネットワーク (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">氏名（例：山田 太郎）</string>
+    <string name="hint_vcard_phone">電話番号（例：090-1234-5678）</string>
+    <string name="hint_vcard_email">メールアドレス（任意）</string>
+    <string name="hint_vcard_org">会社・店舗名（任意）</string>
+    <string name="hint_vcard_title">役職（任意）</string>
+    <string name="hint_vcard_website">Webサイト / SNSリンク（任意）</string>
+
+    <string name="hint_phone_number">電話番号（例：090-1234-5678）</string>
+    <string name="hint_sms_number">宛先番号（例：090-1234-5678）</string>
+    <string name="hint_sms_body">自動入力するメッセージ（任意）</string>
+    <string name="hint_email_to">宛先メールアドレス</string>
+    <string name="hint_email_subject">件名（任意）</string>
+    <string name="hint_email_body">本文（任意）</string>
+    <string name="hint_plain_text">自由テキスト、クーポンコード、案内文などを入力</string>
+
+    <string name="section_design">2. デザイン・ロゴ・文字設定</string>
+    <string name="label_color_theme">カラーテーマ</string>
+    <string name="preset_classic">クラシック</string>
+    <string name="preset_indigo">インディゴ</string>
+    <string name="preset_emerald">エメラルド</string>
+    <string name="preset_rose">ローズ</string>
+    <string name="preset_violet">バイオレット</string>
+    <string name="preset_dark">ダーク</string>
+
+    <string name="label_dot_style">ドット形状</string>
+    <string name="dot_square">四角</string>
+    <string name="dot_rounded">角丸</string>
+    <string name="dot_circle">丸型</string>
+
+    <string name="label_ecc">誤り訂正レベル（ロゴ・バッジ時は自動でH）</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">中央ロゴ画像を選択</string>
+    <string name="btn_change_logo_applied">ロゴ変更（適用中）</string>
+    <string name="btn_clear_logo">解除</string>
+    <string name="hint_center_badge">中央テキストバッジ（最大8文字、例：Wi-Fi / MENU）</string>
+    <string name="hint_bottom_caption">下部キャプション（任意、例：スキャンで無料Wi-Fi接続）</string>
+
+    <string name="history_title_default">最近のQR履歴 (0)</string>
+    <string name="history_title_format">最近のQR履歴 (%1$d)</string>
+    <string name="history_empty">PNG保存を押すと端末内に自動保存され、いつでも再編集できます。</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">Allpick 無料Webツールを開く (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">プライバシーポリシー · 100% 端末ローカルでQR生成</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">名刺: %1$s</string>
+    <string name="title_phone_format">電話: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">メール: %1$s</string>
+    <string name="default_wifi_network">ネットワーク</string>
+    <string name="default_vcard_contact">連絡先</string>
+    <string name="default_qr_title">QRコード</string>
+
+    <string name="payload_preview_placeholder">[%1$s] 内容を入力すると即座に反映されます（サンプル表示）</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">先にQRコードの内容を入力してください。</string>
+    <string name="toast_saved_gallery">ギャラリー (Pictures/AllpickQR) に保存しました！（%1$dpx）</string>
+    <string name="toast_save_failed">保存に失敗しました：%1$s</string>
+    <string name="error_check_storage">権限または空き容量をご確認ください</string>
+    <string name="toast_enter_content_share">共有するQR内容を先に入力してください。</string>
+    <string name="toast_share_create_failed">共有画像の作成に失敗しました。</string>
+    <string name="share_text_default">Allpick 無料QR作成アプリで作成したQRコード</string>
+    <string name="share_chooser_title">QRコード画像を共有</string>
+    <string name="toast_nothing_to_copy">コピーする内容がありません。</string>
+    <string name="toast_copied_clipboard">QRデータをクリップボードにコピーしました。</string>
+    <string name="toast_logo_applied">中央ロゴを適用しました。（誤り訂正 H 自動適用）</string>
+    <string name="toast_image_load_failed">画像を読み込めませんでした。</string>
+    <string name="toast_scan_empty">QRコードの内容を読み取れませんでした。</string>
+    <string name="toast_scanner_preparing">Google QRスキャナーを準備中です。しばらくしてから再度お試しください。</string>
+    <string name="dialog_scan_result_title">QRスキャン結果</string>
+    <string name="toast_scan_copied">スキャン結果をコピーしました。</string>
+    <string name="dialog_scan_create_qr">この内容でQR作成</string>
+    <string name="dialog_scan_open_link">リンクを開く</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_delete">削除</string>
+    <string name="toast_history_restored">履歴からQR設定を復元しました。</string>
+    <string name="toast_cannot_open_browser">ブラウザを開けませんでした。</string>
+
+    <string name="cross_promo_title">その他のAllpick無料アプリ</string>
+    <string name="cross_promo_subtitle">Google Playからすぐダウンロード</string>
+    <string name="cross_promo_cta">Google Playで入手 →</string>
+
+    <string name="error_gallery_entry">ギャラリー項目の作成に失敗しました</string>
+    <string name="error_png_encode">PNGエンコードに失敗しました</string>
+    <string name="error_open_output_stream">出力ストリームを開けませんでした</string>
+    <string name="error_save_generic">保存エラー</string>
+</resources>

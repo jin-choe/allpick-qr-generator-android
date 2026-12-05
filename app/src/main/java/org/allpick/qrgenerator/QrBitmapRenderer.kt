@@ -12,9 +12,9 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.qrcode.encoder.Encoder
 
 enum class DotStyle(val code: String, val label: String) {
-    SQUARE("square", "사각"),
-    ROUNDED("rounded", "둥근"),
-    CIRCLE("circle", "원형");
+    SQUARE("square", "Square"),
+    ROUNDED("rounded", "Rounded"),
+    CIRCLE("circle", "Circle");
 
     companion object {
         fun fromCode(code: String?): DotStyle =
@@ -56,12 +56,12 @@ data class QrRenderOptions(
 object QrBitmapRenderer {
 
     val PRESETS = listOf(
-        ColorPreset("classic", "클래식", "#0F172A", "#FFFFFF"),
-        ColorPreset("indigo", "인디고", "#3730A3", "#FFFFFF"),
-        ColorPreset("emerald", "에메랄드", "#047857", "#FFFFFF"),
-        ColorPreset("rose", "로즈", "#BE123C", "#FFFFFF"),
-        ColorPreset("violet", "바이올렛", "#6D28D9", "#FFFFFF"),
-        ColorPreset("dark", "다크모드", "#F8FAFC", "#0F172A")
+        ColorPreset("classic", "Classic", "#0F172A", "#FFFFFF"),
+        ColorPreset("indigo", "Indigo", "#3730A3", "#FFFFFF"),
+        ColorPreset("emerald", "Emerald", "#047857", "#FFFFFF"),
+        ColorPreset("rose", "Rose", "#BE123C", "#FFFFFF"),
+        ColorPreset("violet", "Violet", "#6D28D9", "#FFFFFF"),
+        ColorPreset("dark", "Dark", "#F8FAFC", "#0F172A")
     )
 
     fun render(options: QrRenderOptions): Bitmap {

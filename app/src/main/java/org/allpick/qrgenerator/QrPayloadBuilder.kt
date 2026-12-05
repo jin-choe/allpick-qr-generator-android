@@ -1,15 +1,26 @@
 package org.allpick.qrgenerator
 
+import android.content.Context
 import java.net.URLEncoder
 
 enum class QrType(val code: String, val label: String) {
-    URL("url", "URL 링크"),
+    URL("url", "URL"),
     WIFI("wifi", "Wi-Fi"),
-    VCARD("vcard", "명함"),
-    PHONE("phone", "전화"),
-    SMS("sms", "문자"),
-    EMAIL("email", "이메일"),
-    TEXT("text", "텍스트");
+    VCARD("vcard", "vCard"),
+    PHONE("phone", "Phone"),
+    SMS("sms", "SMS"),
+    EMAIL("email", "Email"),
+    TEXT("text", "Text");
+
+    fun localizedLabel(context: Context): String = when (this) {
+        URL -> context.getString(R.string.type_url)
+        WIFI -> context.getString(R.string.type_wifi)
+        VCARD -> context.getString(R.string.type_vcard)
+        PHONE -> context.getString(R.string.type_phone)
+        SMS -> context.getString(R.string.type_sms)
+        EMAIL -> context.getString(R.string.type_email)
+        TEXT -> context.getString(R.string.type_text)
+    }
 
     companion object {
         fun fromCode(code: String?): QrType =
@@ -20,7 +31,7 @@ enum class QrType(val code: String, val label: String) {
 enum class WifiSecurity(val code: String, val label: String) {
     WPA("WPA", "WPA/WPA2/WPA3"),
     WEP("WEP", "WEP"),
-    NOPASS("nopass", "비밀번호 없음")
+    NOPASS("nopass", "No Password")
 }
 
 object QrPayloadBuilder {

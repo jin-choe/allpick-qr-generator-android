@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_page"
@@ -8,6 +9,7 @@
 
     <!-- Dark Top Header -->
     <LinearLayout
+        android:id="@+id/topHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/header_dark"
@@ -19,25 +21,54 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Allpick QR 제작기"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/header_title"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="URL · Wi-Fi · 명함 · 고화질 PNG 저장"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/header_subtitle"
                 android:textColor="#94A3B8"
-                android:textSize="12sp" />
+                android:textSize="11sp" />
         </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLanguage"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="@string/cd_language_switch"
+            android:includeFontPadding="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:maxLines="1"
+            android:minWidth="0dp"
+            android:minHeight="40dp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp"
+            android:text="@string/lang_button_default"
+            android:textAllCaps="false"
+            android:textColor="#E2E8F0"
+            android:textSize="12sp"
+            app:backgroundTint="#1E293B"
+            app:cornerRadius="10dp"
+            app:strokeColor="#475569"
+            app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnScanQr"
@@ -47,12 +78,15 @@
             android:includeFontPadding="false"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
+            android:minWidth="0dp"
             android:minHeight="40dp"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="10dp"
             android:paddingVertical="8dp"
-            android:text="QR 스캔"
+            android:text="@string/btn_scan_qr"
+            android:textAllCaps="false"
             android:textColor="#E2E8F0"
-            android:textSize="13sp"
+            android:textSize="12sp"
             app:backgroundTint="#1E293B"
             app:cornerRadius="10dp"
             app:strokeColor="#475569"
@@ -102,7 +136,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:adjustViewBounds="true"
-                            android:contentDescription="생성된 QR 코드 미리보기"
+                            android:contentDescription="@string/cd_qr_preview"
                             android:scaleType="fitCenter" />
                     </FrameLayout>
 
@@ -130,7 +164,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="저장 해상도"
+                            android:text="@string/label_export_resolution"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -148,7 +182,8 @@
                             android:minHeight="36dp"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
-                            android:text="1024px"
+                            android:text="@string/size_1024"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -164,7 +199,8 @@
                             android:minHeight="36dp"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
-                            android:text="2048px"
+                            android:text="@string/size_2048"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -188,7 +224,8 @@
                             android:minHeight="44dp"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="10dp"
-                            android:text="PNG 저장"
+                            android:text="@string/btn_save_png"
+                            android:textAllCaps="false"
                             android:textColor="#FFFFFF"
                             android:textSize="13sp"
                             android:textStyle="bold"
@@ -208,7 +245,8 @@
                             android:minHeight="44dp"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="10dp"
-                            android:text="공유"
+                            android:text="@string/btn_share"
+                            android:textAllCaps="false"
                             android:textColor="@color/primary_indigo"
                             android:textSize="13sp"
                             app:cornerRadius="10dp"
@@ -226,7 +264,8 @@
                             android:minHeight="44dp"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="10dp"
-                            android:text="복사"
+                            android:text="@string/btn_copy"
+                            android:textAllCaps="false"
                             android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             app:cornerRadius="10dp"
@@ -255,7 +294,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="1. QR 코드 유형 선택"
+                        android:text="@string/section_qr_type"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -282,7 +321,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="URL"
+                            android:text="@string/type_url"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -301,7 +341,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="Wi-Fi"
+                            android:text="@string/type_wifi"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -320,7 +361,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="명함"
+                            android:text="@string/type_vcard"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -338,7 +380,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="전화"
+                            android:text="@string/type_phone"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -365,7 +408,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="문자"
+                            android:text="@string/type_sms"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -384,7 +428,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="이메일"
+                            android:text="@string/type_email"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -402,7 +447,8 @@
                             android:minHeight="40dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="8dp"
-                            android:text="텍스트"
+                            android:text="@string/type_text"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -420,7 +466,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
-                            android:hint="https://example.com 또는 블로그·유튜브 주소"
+                            android:hint="@string/hint_url"
                             android:inputType="textUri"
                             android:minHeight="46dp"
                             android:paddingHorizontal="12dp"
@@ -444,7 +490,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
-                            android:hint="와이파이 이름 (SSID)"
+                            android:hint="@string/hint_wifi_ssid"
                             android:inputType="text"
                             android:minHeight="46dp"
                             android:paddingHorizontal="12dp"
@@ -458,7 +504,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
-                            android:hint="와이파이 비밀번호"
+                            android:hint="@string/hint_wifi_password"
                             android:inputType="textVisiblePassword"
                             android:minHeight="46dp"
                             android:paddingHorizontal="12dp"
@@ -486,7 +532,8 @@
                                 android:minHeight="38dp"
                                 android:paddingHorizontal="6dp"
                                 android:paddingVertical="6dp"
-                                android:text="WPA/2/3"
+                                android:text="@string/wifi_sec_wpa"
+                                android:textAllCaps="false"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
 
@@ -504,7 +551,8 @@
                                 android:minHeight="38dp"
                                 android:paddingHorizontal="6dp"
                                 android:paddingVertical="6dp"
-                                android:text="WEP"
+                                android:text="@string/wifi_sec_wep"
+                                android:textAllCaps="false"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
 
@@ -521,7 +569,8 @@
                                 android:minHeight="38dp"
                                 android:paddingHorizontal="6dp"
                                 android:paddingVertical="6dp"
-                                android:text="암호없음"
+                                android:text="@string/wifi_sec_open"
+                                android:textAllCaps="false"
                                 android:textSize="12sp"
                                 app:cornerRadius="8dp" />
                         </LinearLayout>
@@ -531,7 +580,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="숨겨진 네트워크 (Hidden SSID)"
+                            android:text="@string/wifi_hidden"
                             android:textColor="@color/text_secondary"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -550,7 +599,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
-                            android:hint="이름 (예: 홍길동)"
+                            android:hint="@string/hint_vcard_name"
                             android:inputType="textPersonName"
                             android:minHeight="44dp"
                             android:paddingHorizontal="12dp"
@@ -564,7 +613,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
-                            android:hint="휴대폰 번호 (예: 010-1234-5678)"
+                            android:hint="@string/hint_vcard_phone"
                             android:inputType="phone"
                             android:minHeight="44dp"
                             android:paddingHorizontal="12dp"
@@ -578,7 +627,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
-                            android:hint="이메일 (선택)"
+                            android:hint="@string/hint_vcard_email"
                             android:inputType="textEmailAddress"
                             android:minHeight="44dp"
                             android:paddingHorizontal="12dp"
@@ -599,7 +648,7 @@
                                 android:layout_marginEnd="6dp"
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_input_box"
-                                android:hint="회사/매장 (선택)"
+                                android:hint="@string/hint_vcard_org"
                                 android:inputType="text"
                                 android:minHeight="44dp"
                                 android:paddingHorizontal="10dp"
@@ -613,7 +662,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:background="@drawable/bg_input_box"
-                                android:hint="직함 (선택)"
+                                android:hint="@string/hint_vcard_title"
                                 android:inputType="text"
                                 android:minHeight="44dp"
                                 android:paddingHorizontal="10dp"
@@ -628,7 +677,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
-                            android:hint="홈페이지 / SNS 링크 (선택)"
+                            android:hint="@string/hint_vcard_website"
                             android:inputType="textUri"
                             android:minHeight="44dp"
                             android:paddingHorizontal="12dp"
@@ -651,7 +700,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
-                            android:hint="전화번호 (예: 010-1234-5678)"
+                            android:hint="@string/hint_phone_number"
                             android:inputType="phone"
                             android:minHeight="46dp"
                             android:paddingHorizontal="12dp"
@@ -674,7 +723,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
-                            android:hint="받는 번호 (예: 010-1234-5678)"
+                            android:hint="@string/hint_sms_number"
                             android:inputType="phone"
                             android:minHeight="46dp"
                             android:paddingHorizontal="12dp"
@@ -689,7 +738,7 @@
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
                             android:gravity="top"
-                            android:hint="자동 입력될 문자 내용 (선택)"
+                            android:hint="@string/hint_sms_body"
                             android:inputType="textMultiLine"
                             android:minLines="2"
                             android:paddingHorizontal="12dp"
@@ -712,7 +761,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
-                            android:hint="받는 이메일 주소"
+                            android:hint="@string/hint_email_to"
                             android:inputType="textEmailAddress"
                             android:minHeight="44dp"
                             android:paddingHorizontal="12dp"
@@ -726,7 +775,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
-                            android:hint="제목 (선택)"
+                            android:hint="@string/hint_email_subject"
                             android:inputType="text"
                             android:minHeight="44dp"
                             android:paddingHorizontal="12dp"
@@ -741,7 +790,7 @@
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_input_box"
                             android:gravity="top"
-                            android:hint="본문 내용 (선택)"
+                            android:hint="@string/hint_email_body"
                             android:inputType="textMultiLine"
                             android:minLines="2"
                             android:paddingHorizontal="12dp"
@@ -765,7 +814,7 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_input_box"
                             android:gravity="top"
-                            android:hint="자유 텍스트, 계좌번호, 쿠폰 코드, 안내 문구 입력"
+                            android:hint="@string/hint_plain_text"
                             android:inputType="textMultiLine"
                             android:minLines="3"
                             android:paddingHorizontal="12dp"
@@ -796,7 +845,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2. 디자인 · 로고 · 문구 꾸미기"
+                        android:text="@string/section_design"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -805,7 +854,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="컬러 테마"
+                        android:text="@string/label_color_theme"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -831,7 +880,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="클래식"
+                            android:text="@string/preset_classic"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -850,7 +900,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="인디고"
+                            android:text="@string/preset_indigo"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -868,7 +919,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="에메랄드"
+                            android:text="@string/preset_emerald"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -894,7 +946,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="로즈"
+                            android:text="@string/preset_rose"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -913,7 +966,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="바이올렛"
+                            android:text="@string/preset_violet"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -931,7 +985,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="다크모드"
+                            android:text="@string/preset_dark"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -941,7 +996,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="도트 패턴"
+                        android:text="@string/label_dot_style"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -966,7 +1021,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="6dp"
-                            android:text="사각"
+                            android:text="@string/dot_square"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -984,7 +1040,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="6dp"
-                            android:text="둥근"
+                            android:text="@string/dot_rounded"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -1001,7 +1058,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="6dp"
-                            android:text="원형"
+                            android:text="@string/dot_circle"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -1011,7 +1069,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="오류 복원율 (로고·배지 적용 시 자동 H)"
+                        android:text="@string/label_ecc"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -1036,7 +1094,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="L 7%"
+                            android:text="@string/ecc_l"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -1054,7 +1113,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="M 15%"
+                            android:text="@string/ecc_m"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -1072,7 +1132,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="Q 25%"
+                            android:text="@string/ecc_q"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
 
@@ -1089,7 +1150,8 @@
                             android:minHeight="38dp"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="6dp"
-                            android:text="H 30%"
+                            android:text="@string/ecc_h"
+                            android:textAllCaps="false"
                             android:textSize="12sp"
                             app:cornerRadius="8dp" />
                     </LinearLayout>
@@ -1115,7 +1177,8 @@
                             android:minHeight="42dp"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="8dp"
-                            android:text="중앙 로고 이미지 선택"
+                            android:text="@string/btn_pick_logo"
+                            android:textAllCaps="false"
                             android:textColor="@color/primary_indigo"
                             android:textSize="12sp"
                             app:cornerRadius="8dp"
@@ -1133,7 +1196,8 @@
                             android:minHeight="42dp"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="8dp"
-                            android:text="로고 해제"
+                            android:text="@string/btn_clear_logo"
+                            android:textAllCaps="false"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp"
                             android:visibility="gone"
@@ -1146,7 +1210,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_input_box"
-                        android:hint="중앙 텍스트 배지 (최대 8자, 예: Wi-Fi / MENU)"
+                        android:hint="@string/hint_center_badge"
                         android:inputType="text"
                         android:maxLength="8"
                         android:minHeight="44dp"
@@ -1161,7 +1225,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_input_box"
-                        android:hint="하단 안내 문구 (선택, 예: 스캔해서 무료 와이파이 연결)"
+                        android:hint="@string/hint_bottom_caption"
                         android:inputType="text"
                         android:maxLength="32"
                         android:minHeight="44dp"
@@ -1193,7 +1257,7 @@
                         android:id="@+id/tvHistoryTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="최근 만든 QR 보관함 (0)"
+                        android:text="@string/history_title_default"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -1203,7 +1267,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="PNG 저장을 누르면 기기 내부 보관함에 자동 기록되어 언제든 다시 불러올 수 있습니다."
+                        android:text="@string/history_empty"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -1239,7 +1303,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="4dp"
-                    android:text="Allpick 무료 웹 도구 열기 (tools.allpick.org)"
+                    android:text="@string/footer_web_tools"
                     android:textColor="@color/primary_indigo"
                     android:textSize="12sp" />
 
@@ -1248,7 +1312,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="4dp"
-                    android:text="개인정보처리방침 · 100% 기기 로컬 QR 생성"
+                    android:text="@string/footer_privacy"
                     android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>

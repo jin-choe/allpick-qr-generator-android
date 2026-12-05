@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QR 제작기</string>
+    <string name="header_title">Allpick QR 제작기</string>
+    <string name="header_subtitle">URL · Wi-Fi · 명함 · 고화질 PNG 저장</string>
+    <string name="btn_scan_qr">QR 스캔</string>
+    <string name="lang_button_default">🌐 KO</string>
+    <string name="lang_dialog_title">언어 선택</string>
+    <string name="cd_language_switch">언어 변경</string>
+    <string name="cd_qr_preview">생성된 QR 코드 미리보기</string>
+
+    <string name="label_export_resolution">저장 해상도</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">PNG 저장</string>
+    <string name="btn_share">공유</string>
+    <string name="btn_copy">복사</string>
+
+    <string name="section_qr_type">1. QR 코드 유형 선택</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">명함</string>
+    <string name="type_phone">전화</string>
+    <string name="type_sms">문자</string>
+    <string name="type_email">이메일</string>
+    <string name="type_text">텍스트</string>
+
+    <string name="hint_url">https://example.com 또는 블로그·유튜브 주소</string>
+    <string name="hint_wifi_ssid">와이파이 이름 (SSID)</string>
+    <string name="hint_wifi_password">와이파이 비밀번호</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">암호없음</string>
+    <string name="wifi_hidden">숨겨진 네트워크 (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">이름 (예: 홍길동)</string>
+    <string name="hint_vcard_phone">휴대폰 번호 (예: 010-1234-5678)</string>
+    <string name="hint_vcard_email">이메일 (선택)</string>
+    <string name="hint_vcard_org">회사/매장 (선택)</string>
+    <string name="hint_vcard_title">직함 (선택)</string>
+    <string name="hint_vcard_website">홈페이지 / SNS 링크 (선택)</string>
+
+    <string name="hint_phone_number">전화번호 (예: 010-1234-5678)</string>
+    <string name="hint_sms_number">받는 번호 (예: 010-1234-5678)</string>
+    <string name="hint_sms_body">자동 입력될 문자 내용 (선택)</string>
+    <string name="hint_email_to">받는 이메일 주소</string>
+    <string name="hint_email_subject">제목 (선택)</string>
+    <string name="hint_email_body">본문 내용 (선택)</string>
+    <string name="hint_plain_text">자유 텍스트, 계좌번호, 쿠폰 코드, 안내 문구 입력</string>
+
+    <string name="section_design">2. 디자인 · 로고 · 문구 꾸미기</string>
+    <string name="label_color_theme">컬러 테마</string>
+    <string name="preset_classic">클래식</string>
+    <string name="preset_indigo">인디고</string>
+    <string name="preset_emerald">에메랄드</string>
+    <string name="preset_rose">로즈</string>
+    <string name="preset_violet">바이올렛</string>
+    <string name="preset_dark">다크모드</string>
+
+    <string name="label_dot_style">도트 패턴</string>
+    <string name="dot_square">사각</string>
+    <string name="dot_rounded">둥근</string>
+    <string name="dot_circle">원형</string>
+
+    <string name="label_ecc">오류 복원율 (로고·배지 적용 시 자동 H)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">중앙 로고 이미지 선택</string>
+    <string name="btn_change_logo_applied">로고 변경 (적용됨)</string>
+    <string name="btn_clear_logo">로고 해제</string>
+    <string name="hint_center_badge">중앙 텍스트 배지 (최대 8자, 예: Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">하단 안내 문구 (선택, 예: 스캔해서 무료 와이파이 연결)</string>
+
+    <string name="history_title_default">최근 만든 QR 보관함 (0)</string>
+    <string name="history_title_format">최근 만든 QR 보관함 (%1$d)</string>
+    <string name="history_empty">PNG 저장을 누르면 기기 내부 보관함에 자동 기록되어 언제든 다시 불러올 수 있습니다.</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">Allpick 무료 웹 도구 열기 (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">개인정보처리방침 · 100% 기기 로컬 QR 생성</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">명함: %1$s</string>
+    <string name="title_phone_format">전화: %1$s</string>
+    <string name="title_sms_format">문자: %1$s</string>
+    <string name="title_email_format">이메일: %1$s</string>
+    <string name="default_wifi_network">네트워크</string>
+    <string name="default_vcard_contact">연락처</string>
+    <string name="default_qr_title">QR 코드</string>
+
+    <string name="payload_preview_placeholder">[%1$s] 내용을 입력하면 즉시 반영됩니다 (미리보기 예시)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">먼저 QR 코드에 넣을 내용을 입력해 주세요.</string>
+    <string name="toast_saved_gallery">갤러리(Pictures/AllpickQR)에 저장 완료! (%1$dpx)</string>
+    <string name="toast_save_failed">저장 실패: %1$s</string>
+    <string name="error_check_storage">권한 또는 저장 공간 확인</string>
+    <string name="toast_enter_content_share">공유할 QR 내용을 먼저 입력해 주세요.</string>
+    <string name="toast_share_create_failed">공유 이미지 생성에 실패했습니다.</string>
+    <string name="share_text_default">Allpick 무료 QR 제작기로 만든 QR 코드</string>
+    <string name="share_chooser_title">QR 코드 이미지 공유</string>
+    <string name="toast_nothing_to_copy">복사할 내용이 없습니다.</string>
+    <string name="toast_copied_clipboard">QR 데이터가 클립보드에 복사되었습니다.</string>
+    <string name="toast_logo_applied">중앙 로고가 적용되었습니다. (오류복원 H 자동 적용)</string>
+    <string name="toast_image_load_failed">이미지를 불러오지 못했습니다.</string>
+    <string name="toast_scan_empty">QR 내용을 읽지 못했습니다.</string>
+    <string name="toast_scanner_preparing">Google QR 스캐너 준비 중입니다. 잠시 후 다시 시도해 주세요.</string>
+    <string name="dialog_scan_result_title">QR 스캔 결과</string>
+    <string name="toast_scan_copied">스캔 결과를 복사했습니다.</string>
+    <string name="dialog_scan_create_qr">이 내용으로 QR 만들기</string>
+    <string name="dialog_scan_open_link">링크 열기</string>
+    <string name="action_close">닫기</string>
+    <string name="action_delete">삭제</string>
+    <string name="toast_history_restored">보관함 QR 설정을 불러왔습니다.</string>
+    <string name="toast_cannot_open_browser">브라우저를 열 수 없습니다.</string>
+
+    <string name="cross_promo_title">Allpick 다른 무료 앱</string>
+    <string name="cross_promo_subtitle">Google Play에서 바로 다운로드하세요</string>
+    <string name="cross_promo_cta">Google Play 받기 →</string>
+
+    <string name="error_gallery_entry">갤러리 항목 생성 실패</string>
+    <string name="error_png_encode">PNG 인코딩 실패</string>
+    <string name="error_open_output_stream">출력 스트림 열기 실패</string>
+    <string name="error_save_generic">저장 오류</string>
+</resources>

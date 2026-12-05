@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QR जनरेटर</string>
+    <string name="header_title">Allpick QR स्टूडियो</string>
+    <string name="header_subtitle">URL · Wi-Fi · vCard · HD PNG सेव</string>
+    <string name="btn_scan_qr">स्कैन</string>
+    <string name="lang_button_default">🌐 हिन्दी</string>
+    <string name="lang_dialog_title">भाषा चुनें</string>
+    <string name="cd_language_switch">भाषा बदलें</string>
+    <string name="cd_qr_preview">बनाए गए QR कोड का पूर्वावलोकन</string>
+
+    <string name="label_export_resolution">सेव रिज़ॉल्यूशन</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">PNG सेव</string>
+    <string name="btn_share">शेयर</string>
+    <string name="btn_copy">कॉपी</string>
+
+    <string name="section_qr_type">1. QR कोड प्रकार चुनें</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">कार्ड</string>
+    <string name="type_phone">फ़ोन</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">ईमेल</string>
+    <string name="type_text">टेक्स्ट</string>
+
+    <string name="hint_url">https://example.com या ब्लॉग / YouTube लिंक</string>
+    <string name="hint_wifi_ssid">Wi-Fi नाम (SSID)</string>
+    <string name="hint_wifi_password">Wi-Fi पासवर्ड</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">बिना पास</string>
+    <string name="wifi_hidden">छिपा हुआ नेटवर्क (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">नाम (उदा. राहुल शर्मा)</string>
+    <string name="hint_vcard_phone">फ़ोन नंबर (उदा. +91-98765-43210)</string>
+    <string name="hint_vcard_email">ईमेल (वैकल्पिक)</string>
+    <string name="hint_vcard_org">कंपनी / दुकान (वैकल्पिक)</string>
+    <string name="hint_vcard_title">पद (वैकल्पिक)</string>
+    <string name="hint_vcard_website">वेबसाइट / सोशल लिंक (वैकल्पिक)</string>
+
+    <string name="hint_phone_number">फ़ोन नंबर (उदा. +91-98765-43210)</string>
+    <string name="hint_sms_number">प्राप्तकर्ता नंबर (उदा. +91-98765-43210)</string>
+    <string name="hint_sms_body">पूर्व-लिखित SMS संदेश (वैकल्पिक)</string>
+    <string name="hint_email_to">प्राप्तकर्ता ईमेल पता</string>
+    <string name="hint_email_subject">विषय (वैकल्पिक)</string>
+    <string name="hint_email_body">संदेश विवरण (वैकल्पिक)</string>
+    <string name="hint_plain_text">टेक्स्ट, कूपन कोड, नोट या जानकारी दर्ज करें</string>
+
+    <string name="section_design">2. डिज़ाइन · लोगो · कैप्शन</string>
+    <string name="label_color_theme">रंग थीम</string>
+    <string name="preset_classic">क्लासिक</string>
+    <string name="preset_indigo">इंडिगो</string>
+    <string name="preset_emerald">एमरल्ड</string>
+    <string name="preset_rose">रोज़</string>
+    <string name="preset_violet">वायलेट</string>
+    <string name="preset_dark">डार्क</string>
+
+    <string name="label_dot_style">डॉट पैटर्न</string>
+    <string name="dot_square">चौकोर</string>
+    <string name="dot_rounded">गोल कोने</string>
+    <string name="dot_circle">गोलाकार</string>
+
+    <string name="label_ecc">त्रुटि सुधार (लोगो/बैज पर स्वतः H)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">केंद्र लोगो छवि चुनें</string>
+    <string name="btn_change_logo_applied">लोगो बदलें (लागू)</string>
+    <string name="btn_clear_logo">हटाएं</string>
+    <string name="hint_center_badge">केंद्र टेक्स्ट बैज (अधिकतम 8 अक्षर, उदा. Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">नीचे कैप्शन (वैकल्पिक, उदा. मुफ़्त Wi-Fi के लिए स्कैन करें)</string>
+
+    <string name="history_title_default">हालिया QR इतिहास (0)</string>
+    <string name="history_title_format">हालिया QR इतिहास (%1$d)</string>
+    <string name="history_empty">PNG सेव दबाने पर QR कोड डिवाइस में सहेजा जाता है ताकि आप कभी भी पुनः लोड कर सकें।</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">मुफ़्त Allpick वेब टूल खोलें (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">गोपनीयता नीति · 100% डिवाइस पर स्थानीय QR निर्माण</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">कार्ड: %1$s</string>
+    <string name="title_phone_format">फ़ोन: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">ईमेल: %1$s</string>
+    <string name="default_wifi_network">नेटवर्क</string>
+    <string name="default_vcard_contact">संपर्क</string>
+    <string name="default_qr_title">QR कोड</string>
+
+    <string name="payload_preview_placeholder">[%1$s] सामग्री दर्ज करते ही तुरंत अपडेट होगा (नमूना पूर्वावलोकन)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">कृपया पहले QR कोड की सामग्री दर्ज करें।</string>
+    <string name="toast_saved_gallery">गैलरी (Pictures/AllpickQR) में सहेजा गया! (%1$dpx)</string>
+    <string name="toast_save_failed">सहेजने में विफल: %1$s</string>
+    <string name="error_check_storage">अनुमति या स्टोरेज स्पेस जांचें</string>
+    <string name="toast_enter_content_share">कृपया पहले साझा करने के लिए QR सामग्री दर्ज करें।</string>
+    <string name="toast_share_create_failed">शेयर छवि बनाने में विफल।</string>
+    <string name="share_text_default">Allpick मुफ़्त QR जनरेटर से बनाया गया QR कोड</string>
+    <string name="share_chooser_title">QR कोड छवि साझा करें</string>
+    <string name="toast_nothing_to_copy">कॉपी करने के लिए कोई सामग्री नहीं है।</string>
+    <string name="toast_copied_clipboard">QR डेटा क्लिपबोर्ड पर कॉपी हो गया।</string>
+    <string name="toast_logo_applied">केंद्र लोगो लागू किया गया (त्रुटि सुधार H स्वतः सक्रिय)।</string>
+    <string name="toast_image_load_failed">छवि लोड नहीं हो सकी।</string>
+    <string name="toast_scan_empty">QR कोड की सामग्री पढ़ी नहीं जा सकी।</string>
+    <string name="toast_scanner_preparing">Google QR स्कैनर तैयार हो रहा है। कृपया कुछ देर बाद पुनः प्रयास करें।</string>
+    <string name="dialog_scan_result_title">QR स्कैन परिणाम</string>
+    <string name="toast_scan_copied">स्कैन परिणाम कॉपी हो गया।</string>
+    <string name="dialog_scan_create_qr">इससे QR बनाएं</string>
+    <string name="dialog_scan_open_link">लिंक खोलें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="toast_history_restored">इतिहास से QR सेटिंग्स पुनर्स्थापित की गईं।</string>
+    <string name="toast_cannot_open_browser">ब्राउज़र नहीं खुल सका।</string>
+
+    <string name="cross_promo_title">अन्य मुफ़्त Allpick ऐप्स</string>
+    <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
+    <string name="cross_promo_cta">Google Play से पाएं →</string>
+
+    <string name="error_gallery_entry">गैलरी प्रविष्टि बनाने में विफल</string>
+    <string name="error_png_encode">PNG एन्कोडिंग विफल</string>
+    <string name="error_open_output_stream">आउटपुट स्ट्रीम खोलने में विफल</string>
+    <string name="error_save_generic">सहेजने में त्रुटि</string>
+</resources>

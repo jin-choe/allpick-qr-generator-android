@@ -40,12 +40,12 @@ object QrImageSaver {
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
                 val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-                    ?: return SaveResult(false, fileName, error = "갤러리 항목 생성 실패")
+                    ?: return SaveResult(false, fileName, error = context.getString(R.string.error_gallery_entry))
                 context.contentResolver.openOutputStream(uri)?.use { out ->
                     if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) {
-                        throw IllegalStateException("PNG 인코딩 실패")
+                        throw IllegalStateException(context.getString(R.string.error_png_encode))
                     }
-                } ?: throw IllegalStateException("출력 스트림 열기 실패")
+                } ?: throw IllegalStateException(context.getString(R.string.error_open_output_stream))
 
                 val done = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
                 context.contentResolver.update(uri, done, null, null)
@@ -65,7 +65,7 @@ object QrImageSaver {
                 SaveResult(true, fileName, Uri.fromFile(file))
             }
         } catch (e: Exception) {
-            SaveResult(false, fileName, error = e.message ?: "저장 오류")
+            SaveResult(false, fileName, error = e.message ?: context.getString(R.string.error_save_generic))
         }
     }
 

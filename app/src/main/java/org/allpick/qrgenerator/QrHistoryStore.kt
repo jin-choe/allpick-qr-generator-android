@@ -37,7 +37,7 @@ object QrHistoryStore {
                     QrHistoryItem(
                         id = o.optLong("id", i.toLong()),
                         type = QrType.fromCode(o.optString("type")),
-                        title = o.optString("title", "QR 코드"),
+                        title = o.optString("title", context.getString(R.string.default_qr_title)),
                         payload = o.optString("payload", ""),
                         fgHex = o.optString("fgHex", "#0F172A"),
                         bgHex = o.optString("bgHex", "#FFFFFF"),
@@ -93,7 +93,7 @@ object QrHistoryStore {
     }
 
     fun formatTimestamp(ms: Long): String {
-        val sdf = SimpleDateFormat("MM/dd HH:mm", Locale.KOREA)
+        val sdf = SimpleDateFormat("MM/dd HH:mm", Locale.getDefault())
         return sdf.format(Date(ms))
     }
 }

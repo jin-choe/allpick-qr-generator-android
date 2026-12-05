@@ -55,6 +55,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var historyContainer: LinearLayout
     private lateinit var adBannerContainer: FrameLayout
 
+    private lateinit var btnLanguage: MaterialButton
     private lateinit var btnSize1024: MaterialButton
     private lateinit var btnSize2048: MaterialButton
     private lateinit var btnClearLogo: MaterialButton
@@ -109,7 +110,17 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        SystemBarsHelper.applyEdgeToEdge(
+            activity = this,
+            topBar = findViewById(R.id.topHeader),
+            contentView = findViewById(R.id.mainScroll),
+            bottomBar = findViewById(R.id.adBannerContainer),
+            lightStatusBars = false,
+            lightNavigationBars = true
+        )
+
         bindViews()
+        btnLanguage.text = LocaleHelper.getButtonLabel(this)
         wireControls()
         updateAllSelectionVisuals()
         renderHistoryList(QrHistoryStore.load(this))
@@ -122,6 +133,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        btnLanguage.text = LocaleHelper.getButtonLabel(this)
         adView?.resume()
     }
 
@@ -145,6 +157,7 @@ class MainActivity : AppCompatActivity() {
         historyContainer = findViewById(R.id.historyContainer)
         adBannerContainer = findViewById(R.id.adBannerContainer)
 
+        btnLanguage = findViewById(R.id.btnLanguage)
         btnSize1024 = findViewById(R.id.btnSize1024)
         btnSize2048 = findViewById(R.id.btnSize2048)
         btnPickLogo = findViewById(R.id.btnPickLogo)
@@ -220,6 +233,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun wireControls() {
+        btnLanguage.setOnClickListener { LocaleHelper.showLanguageDialog(this) }
         findViewById<MaterialButton>(R.id.btnScanQr).setOnClickListener { launchQrScanner() }
         findViewById<MaterialButton>(R.id.btnSavePng).setOnClickListener { saveQrPng() }
         findViewById<MaterialButton>(R.id.btnSharePng).setOnClickListener { shareQrPng() }
@@ -287,7 +301,7 @@ class MainActivity : AppCompatActivity() {
         btnClearLogo.setOnClickListener {
             centerLogoBitmap = null
             btnClearLogo.visibility = View.GONE
-            btnPickLogo.text = "중앙 로고 이미지 선택"
+            btnPickLogo.text = getString(R.string.btn_pick_logo)
             schedulePreviewRender(immediate = true)
         }
 
@@ -380,13 +394,19 @@ class MainActivity : AppCompatActivity() {
         if (caption.isNotEmpty()) return caption
         return when (activeType) {
             QrType.URL -> payload.removePrefix("https://").removePrefix("http://").take(28)
-            QrType.WIFI -> "Wi-Fi: ${etWifiSsid.text.toString().trim().ifEmpty { "네트워크" }}"
-            QrType.VCARD -> "명함: ${etVcardName.text.toString().trim().ifEmpty { "연락처" }}"
-            QrType.PHONE -> "전화: ${etPhoneNumber.text.toString().trim()}"
-            QrType.SMS -> "문자: ${etSmsNumber.text.toString().trim()}"
-            QrType.EMAIL -> "이메일: ${etEmailTo.text.toString().trim()}"
+            QrType.WIFI -> getString(
+                R.string.title_wifi_format,
+                etWifiSsid.text.toString().trim().ifEmpty { getString(R.string.default_wifi_network) }
+            )
+            QrType.VCARD -> getString(
+                R.string.title_vcard_format,
+                etVcardName.text.toString().trim().ifEmpty { getString(R.string.default_vcard_contact) }
+            )
+            QrType.PHONE -> getString(R.string.title_phone_format, etPhoneNumber.text.toString().trim())
+            QrType.SMS -> getString(R.string.title_sms_format, etSmsNumber.text.toString().trim())
+            QrType.EMAIL -> getString(R.string.title_email_format, etEmailTo.text.toString().trim())
             QrType.TEXT -> payload.take(28)
-        }.ifBlank { activeType.label }
+        }.ifBlank { activeType.localizedLabel(this) }
     }
 
     private fun buildRenderOptions(payload: String, sizePx: Int): QrRenderOptions {
@@ -407,10 +427,11 @@ class MainActivity : AppCompatActivity() {
         renderJob?.cancel()
         val payload = buildCurrentPayload()
         val displayPayload = payload.ifBlank { "https://tools.allpick.org/qr-generator/" }
+        val typeLabel = activeType.localizedLabel(this)
         tvPayloadSummary.text = if (payload.isBlank()) {
-            "[${activeType.label}] 내용을 입력하면 즉시 반영됩니다 (미리보기 예시)"
+            getString(R.string.payload_preview_placeholder, typeLabel)
         } else {
-            "[${activeType.label}] $displayPayload"
+            getString(R.string.payload_preview_format, typeLabel, displayPayload)
         }
 
         val options = buildRenderOptions(displayPayload, sizePx = 640)
@@ -433,7 +454,7 @@ class MainActivity : AppCompatActivity() {
     private fun saveQrPng() {
         val payload = buildCurrentPayload()
         if (payload.isBlank()) {
-            Toast.makeText(this, "먼저 QR 코드에 넣을 내용을 입력해 주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_enter_content_first), Toast.LENGTH_SHORT).show()
             return
         }
         val options = buildRenderOptions(payload, sizePx = exportSizePx)
@@ -460,14 +481,17 @@ class MainActivity : AppCompatActivity() {
                 renderHistoryList(updated)
                 Toast.makeText(
                     this@MainActivity,
-                    "갤러리(Pictures/AllpickQR)에 저장 완료! (${exportSizePx}px)",
+                    getString(R.string.toast_saved_gallery, exportSizePx),
                     Toast.LENGTH_LONG
                 ).show()
                 AdManager.showAfterSaveIfReady(this@MainActivity)
             } else {
                 Toast.makeText(
                     this@MainActivity,
-                    "저장 실패: ${result.error ?: "권한 또는 저장 공간 확인"}",
+                    getString(
+                        R.string.toast_save_failed,
+                        result.error ?: getString(R.string.error_check_storage)
+                    ),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -477,7 +501,7 @@ class MainActivity : AppCompatActivity() {
     private fun shareQrPng() {
         val payload = buildCurrentPayload()
         if (payload.isBlank()) {
-            Toast.makeText(this, "공유할 QR 내용을 먼저 입력해 주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_enter_content_share), Toast.LENGTH_SHORT).show()
             return
         }
         val options = buildRenderOptions(payload, sizePx = exportSizePx)
@@ -487,28 +511,28 @@ class MainActivity : AppCompatActivity() {
                 QrImageSaver.prepareShareUri(this@MainActivity, fullBmp)
             }
             if (shareUri == null) {
-                Toast.makeText(this@MainActivity, "공유 이미지 생성에 실패했습니다.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, getString(R.string.toast_share_create_failed), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, shareUri)
-                putExtra(Intent.EXTRA_TEXT, "Allpick 무료 QR 제작기로 만든 QR 코드")
+                putExtra(Intent.EXTRA_TEXT, getString(R.string.share_text_default))
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            startActivity(Intent.createChooser(intent, "QR 코드 이미지 공유"))
+            startActivity(Intent.createChooser(intent, getString(R.string.share_chooser_title)))
         }
     }
 
     private fun copyCurrentPayload() {
         val payload = buildCurrentPayload()
         if (payload.isBlank()) {
-            Toast.makeText(this, "복사할 내용이 없습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_nothing_to_copy), Toast.LENGTH_SHORT).show()
             return
         }
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("Allpick QR", payload))
-        Toast.makeText(this, "QR 데이터가 클립보드에 복사되었습니다.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.toast_copied_clipboard), Toast.LENGTH_SHORT).show()
     }
 
     private fun loadLogoFromUri(uri: Uri) {
@@ -540,11 +564,11 @@ class MainActivity : AppCompatActivity() {
             if (decoded != null) {
                 centerLogoBitmap = decoded
                 btnClearLogo.visibility = View.VISIBLE
-                btnPickLogo.text = "로고 변경 (적용됨)"
+                btnPickLogo.text = getString(R.string.btn_change_logo_applied)
                 schedulePreviewRender(immediate = true)
-                Toast.makeText(this@MainActivity, "중앙 로고가 적용되었습니다. (오류복원 H 자동 적용)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, getString(R.string.toast_logo_applied), Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this@MainActivity, "이미지를 불러오지 못했습니다.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, getString(R.string.toast_image_load_failed), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -561,13 +585,13 @@ class MainActivity : AppCompatActivity() {
                 if (raw.isNotEmpty()) {
                     showScannedResultDialog(raw)
                 } else {
-                    Toast.makeText(this, "QR 내용을 읽지 못했습니다.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_scan_empty), Toast.LENGTH_SHORT).show()
                 }
             }
             .addOnFailureListener {
                 Toast.makeText(
                     this,
-                    "Google QR 스캐너 준비 중입니다. 잠시 후 다시 시도해 주세요.",
+                    getString(R.string.toast_scanner_preparing),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -577,14 +601,14 @@ class MainActivity : AppCompatActivity() {
         val isUrl = rawValue.startsWith("http://", ignoreCase = true) ||
             rawValue.startsWith("https://", ignoreCase = true)
         val builder = AlertDialog.Builder(this)
-            .setTitle("QR 스캔 결과")
+            .setTitle(R.string.dialog_scan_result_title)
             .setMessage(rawValue)
-            .setPositiveButton("복사") { _, _ ->
+            .setPositiveButton(R.string.btn_copy) { _, _ ->
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("Scanned QR", rawValue))
-                Toast.makeText(this, "스캔 결과를 복사했습니다.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_scan_copied), Toast.LENGTH_SHORT).show()
             }
-            .setNeutralButton("이 내용으로 QR 만들기") { _, _ ->
+            .setNeutralButton(R.string.dialog_scan_create_qr) { _, _ ->
                 if (isUrl) {
                     activeType = QrType.URL
                     etUrl.setText(rawValue)
@@ -596,17 +620,17 @@ class MainActivity : AppCompatActivity() {
                 schedulePreviewRender(immediate = true)
             }
         if (isUrl) {
-            builder.setNegativeButton("링크 열기") { _, _ ->
+            builder.setNegativeButton(R.string.dialog_scan_open_link) { _, _ ->
                 openExternalUrl(rawValue)
             }
         } else {
-            builder.setNegativeButton("닫기", null)
+            builder.setNegativeButton(R.string.action_close, null)
         }
         builder.show()
     }
 
     private fun renderHistoryList(items: List<QrHistoryItem>) {
-        tvHistoryTitle.text = "최근 만든 QR 보관함 (${items.size})"
+        tvHistoryTitle.text = getString(R.string.history_title_format, items.size)
         tvEmptyHistory.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         historyContainer.removeAllViews()
 
@@ -631,7 +655,11 @@ class MainActivity : AppCompatActivity() {
             }
 
             val tvTitle = TextView(this).apply {
-                text = "[${item.type.label}] ${item.title}"
+                text = getString(
+                    R.string.history_item_title_format,
+                    item.type.localizedLabel(this@MainActivity),
+                    item.title
+                )
                 setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
                 textSize = 13f
                 maxLines = 1
@@ -648,7 +676,7 @@ class MainActivity : AppCompatActivity() {
             textCol.setOnClickListener { restoreHistoryItem(item) }
 
             val btnDel = TextView(this).apply {
-                text = "삭제"
+                text = getString(R.string.action_delete)
                 setTextColor(Color.parseColor("#DC2626"))
                 textSize = 12f
                 setPadding((10 * dp).toInt(), (6 * dp).toInt(), (4 * dp).toInt(), (6 * dp).toInt())
@@ -681,14 +709,15 @@ class MainActivity : AppCompatActivity() {
         }
         updateAllSelectionVisuals()
         schedulePreviewRender(immediate = true)
-        Toast.makeText(this, "보관함 QR 설정을 불러왔습니다.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.toast_history_restored), Toast.LENGTH_SHORT).show()
     }
 
     private fun setupBannerAd() {
         if (BuildConfig.ADMOB_BANNER_ID.isBlank()) return
         adBannerContainer.post {
             try {
-                val adWidthPx = adBannerContainer.width.takeIf { it > 0 }
+                val adWidthPx = (adBannerContainer.width - adBannerContainer.paddingLeft - adBannerContainer.paddingRight)
+                    .takeIf { it > 0 }
                     ?: resources.displayMetrics.widthPixels
                 val density = resources.displayMetrics.density.coerceAtLeast(1f)
                 val adWidthDp = (adWidthPx / density).toInt().coerceAtLeast(320)
@@ -712,7 +741,7 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (_: Throwable) {
-            Toast.makeText(this, "브라우저를 열 수 없습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_cannot_open_browser), Toast.LENGTH_SHORT).show()
         }
     }
 }

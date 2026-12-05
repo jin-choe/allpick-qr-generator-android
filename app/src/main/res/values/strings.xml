@@ -1,4 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QR 제작기</string>
+    <string name="app_name">QR Generator</string>
+    <string name="header_title">Allpick QR Studio</string>
+    <string name="header_subtitle">URL · Wi-Fi · vCard · HD PNG Save</string>
+    <string name="btn_scan_qr">Scan QR</string>
+    <string name="lang_button_default">🌐 EN</string>
+    <string name="lang_dialog_title">Select Language</string>
+    <string name="cd_language_switch">Change language</string>
+    <string name="cd_qr_preview">Generated QR code preview</string>
+
+    <string name="label_export_resolution">Export Size</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">Save PNG</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_copy">Copy</string>
+
+    <string name="section_qr_type">1. Choose QR Code Type</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">vCard</string>
+    <string name="type_phone">Phone</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">Email</string>
+    <string name="type_text">Text</string>
+
+    <string name="hint_url">https://example.com or blog / YouTube URL</string>
+    <string name="hint_wifi_ssid">Wi-Fi Name (SSID)</string>
+    <string name="hint_wifi_password">Wi-Fi Password</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">No Pass</string>
+    <string name="wifi_hidden">Hidden Network (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">Name (e.g., Alex Kim)</string>
+    <string name="hint_vcard_phone">Phone Number (e.g., +1-555-0100)</string>
+    <string name="hint_vcard_email">Email (Optional)</string>
+    <string name="hint_vcard_org">Company / Shop (Optional)</string>
+    <string name="hint_vcard_title">Job Title (Optional)</string>
+    <string name="hint_vcard_website">Website / Social Link (Optional)</string>
+
+    <string name="hint_phone_number">Phone Number (e.g., +1-555-0100)</string>
+    <string name="hint_sms_number">Recipient Number (e.g., +1-555-0100)</string>
+    <string name="hint_sms_body">Pre-filled SMS message (Optional)</string>
+    <string name="hint_email_to">Recipient Email Address</string>
+    <string name="hint_email_subject">Subject (Optional)</string>
+    <string name="hint_email_body">Message Body (Optional)</string>
+    <string name="hint_plain_text">Enter plain text, coupon code, notes, or info</string>
+
+    <string name="section_design">2. Style · Logo · Caption</string>
+    <string name="label_color_theme">Color Theme</string>
+    <string name="preset_classic">Classic</string>
+    <string name="preset_indigo">Indigo</string>
+    <string name="preset_emerald">Emerald</string>
+    <string name="preset_rose">Rose</string>
+    <string name="preset_violet">Violet</string>
+    <string name="preset_dark">Dark</string>
+
+    <string name="label_dot_style">Dot Pattern</string>
+    <string name="dot_square">Square</string>
+    <string name="dot_rounded">Rounded</string>
+    <string name="dot_circle">Circle</string>
+
+    <string name="label_ecc">Error Correction (Auto H with Logo/Badge)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">Select Center Logo Image</string>
+    <string name="btn_change_logo_applied">Change Logo (Applied)</string>
+    <string name="btn_clear_logo">Clear</string>
+    <string name="hint_center_badge">Center Text Badge (max 8 chars, e.g., Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">Bottom Caption (Optional, e.g., Scan for Free Wi-Fi)</string>
+
+    <string name="history_title_default">Recent QR History (0)</string>
+    <string name="history_title_format">Recent QR History (%1$d)</string>
+    <string name="history_empty">Tap Save PNG to automatically store QR codes locally so you can reload them anytime.</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">Open Free Allpick Web Tools (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">Privacy Policy · 100% On-Device Local QR Generation</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">vCard: %1$s</string>
+    <string name="title_phone_format">Phone: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">Email: %1$s</string>
+    <string name="default_wifi_network">Network</string>
+    <string name="default_vcard_contact">Contact</string>
+    <string name="default_qr_title">QR Code</string>
+
+    <string name="payload_preview_placeholder">[%1$s] Enter content to update live (sample preview)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">Please enter content for the QR code first.</string>
+    <string name="toast_saved_gallery">Saved to Gallery (Pictures/AllpickQR)! (%1$dpx)</string>
+    <string name="toast_save_failed">Save failed: %1$s</string>
+    <string name="error_check_storage">Check permissions or storage space</string>
+    <string name="toast_enter_content_share">Please enter QR content to share first.</string>
+    <string name="toast_share_create_failed">Failed to create shareable image.</string>
+    <string name="share_text_default">QR code created with Allpick Free QR Generator</string>
+    <string name="share_chooser_title">Share QR Code Image</string>
+    <string name="toast_nothing_to_copy">Nothing to copy.</string>
+    <string name="toast_copied_clipboard">QR data copied to clipboard.</string>
+    <string name="toast_logo_applied">Center logo applied (Error Correction H enabled).</string>
+    <string name="toast_image_load_failed">Could not load the selected image.</string>
+    <string name="toast_scan_empty">Could not read QR code content.</string>
+    <string name="toast_scanner_preparing">Google QR Scanner is getting ready. Please try again shortly.</string>
+    <string name="dialog_scan_result_title">QR Scan Result</string>
+    <string name="toast_scan_copied">Scan result copied to clipboard.</string>
+    <string name="dialog_scan_create_qr">Make QR From This</string>
+    <string name="dialog_scan_open_link">Open Link</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="toast_history_restored">QR settings restored from history.</string>
+    <string name="toast_cannot_open_browser">Unable to open browser.</string>
+
+    <string name="cross_promo_title">More Free Allpick Apps</string>
+    <string name="cross_promo_subtitle">Download directly from Google Play</string>
+    <string name="cross_promo_cta">Get on Google Play →</string>
+
+    <string name="error_gallery_entry">Failed to create gallery entry</string>
+    <string name="error_png_encode">Failed to encode PNG</string>
+    <string name="error_open_output_stream">Failed to open output stream</string>
+    <string name="error_save_generic">Save error</string>
 </resources>

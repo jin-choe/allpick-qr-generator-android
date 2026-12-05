@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">二维码生成器</string>
+    <string name="header_title">Allpick 二维码工作室</string>
+    <string name="header_subtitle">网址 · Wi-Fi · 名片 · 高清 PNG 保存</string>
+    <string name="btn_scan_qr">扫码</string>
+    <string name="lang_button_default">🌐 中文</string>
+    <string name="lang_dialog_title">选择语言</string>
+    <string name="cd_language_switch">切换语言</string>
+    <string name="cd_qr_preview">生成的二维码预览</string>
+
+    <string name="label_export_resolution">导出分辨率</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">保存 PNG</string>
+    <string name="btn_share">分享</string>
+    <string name="btn_copy">复制</string>
+
+    <string name="section_qr_type">1. 选择二维码类型</string>
+    <string name="type_url">网址</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">名片</string>
+    <string name="type_phone">电话</string>
+    <string name="type_sms">短信</string>
+    <string name="type_email">邮箱</string>
+    <string name="type_text">文本</string>
+
+    <string name="hint_url">https://example.com 或博客/视频链接</string>
+    <string name="hint_wifi_ssid">Wi-Fi 名称 (SSID)</string>
+    <string name="hint_wifi_password">Wi-Fi 密码</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">无密码</string>
+    <string name="wifi_hidden">隐藏网络 (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">姓名（例如：张三）</string>
+    <string name="hint_vcard_phone">手机号（例如：138-0000-0000）</string>
+    <string name="hint_vcard_email">电子邮箱（可选）</string>
+    <string name="hint_vcard_org">公司/店铺（可选）</string>
+    <string name="hint_vcard_title">职位（可选）</string>
+    <string name="hint_vcard_website">网站 / 社交主页（可选）</string>
+
+    <string name="hint_phone_number">电话号码（例如：138-0000-0000）</string>
+    <string name="hint_sms_number">收件人号码（例如：138-0000-0000）</string>
+    <string name="hint_sms_body">预设短信内容（可选）</string>
+    <string name="hint_email_to">收件人邮箱地址</string>
+    <string name="hint_email_subject">主题（可选）</string>
+    <string name="hint_email_body">正文内容（可选）</string>
+    <string name="hint_plain_text">输入任意文本、优惠码或说明信息</string>
+
+    <string name="section_design">2. 外观 · Logo · 文字装饰</string>
+    <string name="label_color_theme">配色主题</string>
+    <string name="preset_classic">经典</string>
+    <string name="preset_indigo">靛蓝</string>
+    <string name="preset_emerald">翠绿</string>
+    <string name="preset_rose">玫红</string>
+    <string name="preset_violet">紫罗兰</string>
+    <string name="preset_dark">深色</string>
+
+    <string name="label_dot_style">点阵样式</string>
+    <string name="dot_square">方形</string>
+    <string name="dot_rounded">圆角</string>
+    <string name="dot_circle">圆形</string>
+
+    <string name="label_ecc">容错率（添加 Logo/徽章时自动设为 H）</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">选择居中 Logo 图片</string>
+    <string name="btn_change_logo_applied">更换 Logo（已应用）</string>
+    <string name="btn_clear_logo">移除</string>
+    <string name="hint_center_badge">居中文字徽章（最多8字，如 Wi-Fi / MENU）</string>
+    <string name="hint_bottom_caption">底部提示文字（可选，如：扫码连接免费 Wi-Fi）</string>
+
+    <string name="history_title_default">最近生成的二维码 (0)</string>
+    <string name="history_title_format">最近生成的二维码 (%1$d)</string>
+    <string name="history_empty">点击保存 PNG 后会自动记录到本机历史，随时可重新加载。</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">打开 Allpick 免费网页工具 (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">隐私政策 · 100% 本地离线生成二维码</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">名片: %1$s</string>
+    <string name="title_phone_format">电话: %1$s</string>
+    <string name="title_sms_format">短信: %1$s</string>
+    <string name="title_email_format">邮箱: %1$s</string>
+    <string name="default_wifi_network">网络</string>
+    <string name="default_vcard_contact">联系人</string>
+    <string name="default_qr_title">二维码</string>
+
+    <string name="payload_preview_placeholder">[%1$s] 输入内容后将实时更新（示例预览）</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">请先输入要生成二维码的内容。</string>
+    <string name="toast_saved_gallery">已保存到相册 (Pictures/AllpickQR)！（%1$dpx）</string>
+    <string name="toast_save_failed">保存失败：%1$s</string>
+    <string name="error_check_storage">请检查权限或存储空间</string>
+    <string name="toast_enter_content_share">请先输入要分享的二维码内容。</string>
+    <string name="toast_share_create_failed">生成分享图片失败。</string>
+    <string name="share_text_default">使用 Allpick 免费二维码生成器制作</string>
+    <string name="share_chooser_title">分享二维码图片</string>
+    <string name="toast_nothing_to_copy">没有可复制的内容。</string>
+    <string name="toast_copied_clipboard">二维码内容已复制到剪贴板。</string>
+    <string name="toast_logo_applied">已应用居中 Logo（自动启用 H 级容错）。</string>
+    <string name="toast_image_load_failed">无法加载所选图片。</string>
+    <string name="toast_scan_empty">未能读取二维码内容。</string>
+    <string name="toast_scanner_preparing">Google 扫码组件正在准备中，请稍后重试。</string>
+    <string name="dialog_scan_result_title">扫码结果</string>
+    <string name="toast_scan_copied">已复制扫码结果。</string>
+    <string name="dialog_scan_create_qr">用此内容生成二维码</string>
+    <string name="dialog_scan_open_link">打开链接</string>
+    <string name="action_close">关闭</string>
+    <string name="action_delete">删除</string>
+    <string name="toast_history_restored">已从历史记录恢复二维码设置。</string>
+    <string name="toast_cannot_open_browser">无法打开浏览器。</string>
+
+    <string name="cross_promo_title">更多 Allpick 免费应用</string>
+    <string name="cross_promo_subtitle">前往 Google Play 免费下载</string>
+    <string name="cross_promo_cta">前往 Google Play →</string>
+
+    <string name="error_gallery_entry">创建相册条目失败</string>
+    <string name="error_png_encode">PNG 编码失败</string>
+    <string name="error_open_output_stream">打开输出流失败</string>
+    <string name="error_save_generic">保存出错</string>
+</resources>
