@@ -125,4 +125,25 @@
     <string name="error_png_encode">PNG 编码失败</string>
     <string name="error_open_output_stream">打开输出流失败</string>
     <string name="error_save_generic">保存出错</string>
+
+    <string name="btn_remove_ads">去除广告</string>
+    <string name="btn_remove_ads_active">已开通免广告</string>
+    <string name="ad_free_dialog_title">订阅免广告版</string>
+    <string name="ad_free_dialog_subtitle">移除所有横幅和全屏广告，畅享纯净二维码生成体验。可随时在 Google Play 取消订阅。</string>
+    <string name="ad_free_active_badge">✓ 免广告订阅已生效</string>
+    <string name="ad_free_plan_monthly_title">月度订阅</string>
+    <string name="ad_free_plan_monthly_desc">按月自动续订 · 随时可取消</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / 月</string>
+    <string name="ad_free_price_monthly_format">%1$s / 月</string>
+    <string name="ad_free_plan_yearly_title">年度订阅</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">立省 50%</string>
+    <string name="ad_free_plan_yearly_desc">最超值 · 按年计费</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / 年</string>
+    <string name="ad_free_price_yearly_format">%1$s / 年</string>
+    <string name="ad_free_restore">恢复购买</string>
+    <string name="ad_free_restore_success">已恢复免广告订阅。</string>
+    <string name="ad_free_restore_none">未找到有效的订阅记录。</string>
+    <string name="ad_free_already_active">您已开通免广告订阅。</string>
+    <string name="ad_free_activated">感谢订阅！所有广告均已移除。</string>
+    <string name="billing_not_ready">正在加载 Google Play 计费信息，请稍后再试。</string>
 </resources>

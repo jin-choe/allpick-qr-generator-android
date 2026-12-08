@@ -108,6 +108,31 @@
             android:orientation="vertical"
             android:padding="14dp">
 
+            <!-- Ad-Free Subscription Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRemoveAds"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:includeFontPadding="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:maxLines="1"
+                android:minWidth="0dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="@string/btn_remove_ads"
+                android:textAllCaps="false"
+                android:textColor="@color/primary_indigo"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="#EEF2FF"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/primary_indigo"
+                app:strokeWidth="1dp" />
+
             <!-- CARD 1: Live QR Preview & Actions -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

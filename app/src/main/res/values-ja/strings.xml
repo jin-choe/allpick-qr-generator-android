@@ -125,4 +125,25 @@
     <string name="error_png_encode">PNGエンコードに失敗しました</string>
     <string name="error_open_output_stream">出力ストリームを開けませんでした</string>
     <string name="error_save_generic">保存エラー</string>
+
+    <string name="btn_remove_ads">広告を非表示</string>
+    <string name="btn_remove_ads_active">広告非表示 有効</string>
+    <string name="ad_free_dialog_title">広告なしで快適に使う</string>
+    <string name="ad_free_dialog_subtitle">バナー広告・全画面広告をすべて非表示にして快適にQRコードを作成できます。Google Playからいつでも解約できます。</string>
+    <string name="ad_free_active_badge">✓ 広告非表示プラン利用中</string>
+    <string name="ad_free_plan_monthly_title">月額プラン</string>
+    <string name="ad_free_plan_monthly_desc">毎月自動更新 · いつでも解約可能</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / 月</string>
+    <string name="ad_free_price_monthly_format">%1$s / 月</string>
+    <string name="ad_free_plan_yearly_title">年額プラン</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">50% OFF</string>
+    <string name="ad_free_plan_yearly_desc">一番お得 · 年1回のお支払い</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / 年</string>
+    <string name="ad_free_price_yearly_format">%1$s / 年</string>
+    <string name="ad_free_restore">購入を復元</string>
+    <string name="ad_free_restore_success">広告非表示サブスクリプションを復元しました。</string>
+    <string name="ad_free_restore_none">有効なサブスクリプションが見つかりませんでした。</string>
+    <string name="ad_free_already_active">すでに広告非表示プランをご利用中です。</string>
+    <string name="ad_free_activated">ありがとうございます！すべての広告が非表示になりました。</string>
+    <string name="billing_not_ready">Google Playの課金情報を読み込み中です。しばらくしてから再度お試しください。</string>
 </resources>

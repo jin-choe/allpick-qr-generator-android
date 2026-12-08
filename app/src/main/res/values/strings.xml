@@ -125,4 +125,25 @@
     <string name="error_png_encode">Failed to encode PNG</string>
     <string name="error_open_output_stream">Failed to open output stream</string>
     <string name="error_save_generic">Save error</string>
+
+    <string name="btn_remove_ads">Remove Ads</string>
+    <string name="btn_remove_ads_active">Ad-Free Active</string>
+    <string name="ad_free_dialog_title">Go Ad-Free</string>
+    <string name="ad_free_dialog_subtitle">Remove all banner and full-screen ads across QR Generator. Cancel anytime in Google Play.</string>
+    <string name="ad_free_active_badge">✓ Ad-Free Subscription Active</string>
+    <string name="ad_free_plan_monthly_title">Monthly Pass</string>
+    <string name="ad_free_plan_monthly_desc">Billed monthly · Auto-renews</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / mo</string>
+    <string name="ad_free_price_monthly_format">%1$s / mo</string>
+    <string name="ad_free_plan_yearly_title">Yearly Pass</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">50% OFF</string>
+    <string name="ad_free_plan_yearly_desc">Best value · Billed yearly</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / yr</string>
+    <string name="ad_free_price_yearly_format">%1$s / yr</string>
+    <string name="ad_free_restore">Restore Purchases</string>
+    <string name="ad_free_restore_success">Ad-free subscription restored!</string>
+    <string name="ad_free_restore_none">No active subscription found.</string>
+    <string name="ad_free_already_active">Ad-free subscription is already active.</string>
+    <string name="ad_free_activated">Thank you! All ads are now removed.</string>
+    <string name="billing_not_ready">Google Play Billing is loading. Please try again in a moment.</string>
 </resources>

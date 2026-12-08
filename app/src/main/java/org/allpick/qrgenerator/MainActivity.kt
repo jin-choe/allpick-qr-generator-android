@@ -56,6 +56,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adBannerContainer: FrameLayout
 
     private lateinit var btnLanguage: MaterialButton
+    private lateinit var btnRemoveAds: MaterialButton
     private lateinit var btnSize1024: MaterialButton
     private lateinit var btnSize2048: MaterialButton
     private lateinit var btnClearLogo: MaterialButton
@@ -98,6 +99,12 @@ class MainActivity : AppCompatActivity() {
     private var currentPreviewBitmap: Bitmap? = null
     private var adView: AdView? = null
 
+    private val adFreeListener: (Boolean) -> Unit = { adFree ->
+        if (!isFinishing && !isDestroyed) {
+            applyAdFreeUi(adFree)
+        }
+    }
+
     // Android Photo Picker: zero READ_MEDIA_IMAGES permission needed on any API level
     private val pickLogoLauncher = registerForActivityResult(
         ActivityResultContracts.PickVisualMedia()
@@ -126,14 +133,20 @@ class MainActivity : AppCompatActivity() {
         renderHistoryList(QrHistoryStore.load(this))
         schedulePreviewRender(immediate = true)
 
-        setupBannerAd()
-        AdManager.preloadInterstitial(this)
+        AdFreeBillingManager.initialize(this)
+        AdFreeBillingManager.addListener(adFreeListener)
+        applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
+        if (!AdFreeBillingManager.isAdFree(this)) {
+            AdManager.preloadInterstitial(this)
+        }
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {
         super.onResume()
         btnLanguage.text = LocaleHelper.getButtonLabel(this)
+        applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
+        AdFreeBillingManager.refreshPurchases(this)
         adView?.resume()
     }
 
@@ -143,6 +156,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        AdFreeBillingManager.removeListener(adFreeListener)
         adView?.destroy()
         adView = null
         uiScope.cancel()
@@ -158,6 +172,7 @@ class MainActivity : AppCompatActivity() {
         adBannerContainer = findViewById(R.id.adBannerContainer)
 
         btnLanguage = findViewById(R.id.btnLanguage)
+        btnRemoveAds = findViewById(R.id.btnRemoveAds)
         btnSize1024 = findViewById(R.id.btnSize1024)
         btnSize2048 = findViewById(R.id.btnSize2048)
         btnPickLogo = findViewById(R.id.btnPickLogo)
@@ -234,6 +249,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun wireControls() {
         btnLanguage.setOnClickListener { LocaleHelper.showLanguageDialog(this) }
+        btnRemoveAds.setOnClickListener { AdFreeDialog.show(this) }
         findViewById<MaterialButton>(R.id.btnScanQr).setOnClickListener { launchQrScanner() }
         findViewById<MaterialButton>(R.id.btnSavePng).setOnClickListener { saveQrPng() }
         findViewById<MaterialButton>(R.id.btnSharePng).setOnClickListener { shareQrPng() }
@@ -457,6 +473,13 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, getString(R.string.toast_enter_content_first), Toast.LENGTH_SHORT).show()
             return
         }
+        AdManager.showBeforeAction(this) {
+            performSaveQrPng(payload)
+        }
+    }
+
+    private fun performSaveQrPng(payload: String) {
+        if (isFinishing || isDestroyed) return
         val options = buildRenderOptions(payload, sizePx = exportSizePx)
         val historyItem = QrHistoryItem(
             id = System.currentTimeMillis(),
@@ -504,6 +527,13 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, getString(R.string.toast_enter_content_share), Toast.LENGTH_SHORT).show()
             return
         }
+        AdManager.showBeforeAction(this) {
+            performShareQrPng(payload)
+        }
+    }
+
+    private fun performShareQrPng(payload: String) {
+        if (isFinishing || isDestroyed) return
         val options = buildRenderOptions(payload, sizePx = exportSizePx)
         uiScope.launch {
             val shareUri = withContext(Dispatchers.IO) {
@@ -574,6 +604,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun launchQrScanner() {
+        AdManager.showBeforeAction(this) {
+            performLaunchQrScanner()
+        }
+    }
+
+    private fun performLaunchQrScanner() {
+        if (isFinishing || isDestroyed) return
         val options = GmsBarcodeScannerOptions.Builder()
             .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
             .enableAutoZoom()
@@ -584,6 +621,7 @@ class MainActivity : AppCompatActivity() {
                 val raw = barcode.rawValue?.trim().orEmpty()
                 if (raw.isNotEmpty()) {
                     showScannedResultDialog(raw)
+                    AdManager.showAfterSaveIfReady(this)
                 } else {
                     Toast.makeText(this, getString(R.string.toast_scan_empty), Toast.LENGTH_SHORT).show()
                 }
@@ -712,9 +750,36 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, getString(R.string.toast_history_restored), Toast.LENGTH_SHORT).show()
     }
 
+    private fun applyAdFreeUi(adFree: Boolean) {
+        if (adFree) {
+            val emerald = ContextCompat.getColor(this, R.color.accent_emerald)
+            btnRemoveAds.text = getString(R.string.btn_remove_ads_active)
+            btnRemoveAds.setTextColor(emerald)
+            btnRemoveAds.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#ECFDF5"))
+            btnRemoveAds.strokeColor = ColorStateList.valueOf(emerald)
+
+            adView?.destroy()
+            adView = null
+            adBannerContainer.removeAllViews()
+            adBannerContainer.visibility = View.GONE
+        } else {
+            val indigo = ContextCompat.getColor(this, R.color.primary_indigo)
+            btnRemoveAds.text = getString(R.string.btn_remove_ads)
+            btnRemoveAds.setTextColor(indigo)
+            btnRemoveAds.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#EEF2FF"))
+            btnRemoveAds.strokeColor = ColorStateList.valueOf(indigo)
+
+            adBannerContainer.visibility = View.VISIBLE
+            if (adView == null) {
+                setupBannerAd()
+            }
+        }
+    }
+
     private fun setupBannerAd() {
-        if (BuildConfig.ADMOB_BANNER_ID.isBlank()) return
+        if (AdFreeBillingManager.isAdFree(this) || BuildConfig.ADMOB_BANNER_ID.isBlank()) return
         adBannerContainer.post {
+            if (AdFreeBillingManager.isAdFree(this) || isFinishing || isDestroyed) return@post
             try {
                 val adWidthPx = (adBannerContainer.width - adBannerContainer.paddingLeft - adBannerContainer.paddingRight)
                     .takeIf { it > 0 }

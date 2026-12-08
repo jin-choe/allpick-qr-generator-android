@@ -12,10 +12,17 @@ class AllpickQrApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        try {
+            AdFreeBillingManager.initialize(this)
+        } catch (_: Throwable) {
+            // Never crash app startup if BillingClient is unavailable
+        }
         appScope.launch {
             try {
                 MobileAds.initialize(this@AllpickQrApp) {
-                    AdManager.preloadInterstitial(this@AllpickQrApp)
+                    if (!AdFreeBillingManager.isAdFree(this@AllpickQrApp)) {
+                        AdManager.preloadInterstitial(this@AllpickQrApp)
+                    }
                 }
             } catch (_: Throwable) {
                 // Never crash app startup if Play Services / WebView is unavailable

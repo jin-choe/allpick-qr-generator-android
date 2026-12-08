@@ -1,5 +1,6 @@
 package org.allpick.qrgenerator
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -31,6 +32,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -45,6 +47,7 @@ class QrGeneratorRuntimeTest {
         val perms = pkgInfo.requestedPermissions?.toSet().orEmpty()
 
         assertTrue("AD_ID permission must be declared", perms.contains("com.google.android.gms.permission.AD_ID"))
+        assertTrue("BILLING permission must be declared", perms.contains("com.android.vending.BILLING"))
         assertTrue("INTERNET permission must be declared", perms.contains(android.Manifest.permission.INTERNET))
 
         // Zero sensitive permissions required!
@@ -164,6 +167,10 @@ class QrGeneratorRuntimeTest {
         assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.panelWifi).visibility)
         assertEquals(View.GONE, activity.findViewById<View>(R.id.panelUrl).visibility)
 
+        val btnRemoveAds = activity.findViewById<Button>(R.id.btnRemoveAds)
+        assertNotNull("btnRemoveAds must exist", btnRemoveAds)
+        assertEquals(View.VISIBLE, btnRemoveAds.visibility)
+
         val preview = activity.findViewById<ImageView>(R.id.ivQrPreview)
         assertNotNull(preview)
     }
@@ -210,6 +217,11 @@ class QrGeneratorRuntimeTest {
                 assertTrue(localizedCtx.getString(R.string.toast_save_failed, "disk full").contains("disk full"))
                 assertTrue(localizedCtx.getString(R.string.title_wifi_format, "Guest").contains("Guest"))
                 assertTrue(localizedCtx.getString(R.string.cross_promo_title).isNotBlank())
+                assertTrue(localizedCtx.getString(R.string.btn_remove_ads).isNotBlank())
+                assertTrue(localizedCtx.getString(R.string.ad_free_dialog_title).isNotBlank())
+                assertTrue(localizedCtx.getString(R.string.billing_not_ready).isNotBlank())
+                assertTrue(localizedCtx.getString(R.string.ad_free_price_monthly_format, "₩5,000").contains("5,000"))
+                assertTrue(localizedCtx.getString(R.string.ad_free_price_yearly_format, "₩30,000").contains("30,000"))
 
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
                 RuntimeEnvironment.setQualifiers("$tag-w360dp-h800dp-xhdpi")
@@ -217,9 +229,12 @@ class QrGeneratorRuntimeTest {
                 val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
                 val btnLang = activity.findViewById<Button>(R.id.btnLanguage)
                 val btnSave = activity.findViewById<Button>(R.id.btnSavePng)
+                val btnRemoveAds = activity.findViewById<Button>(R.id.btnRemoveAds)
                 assertNotNull("btnLanguage must exist for $tag", btnLang)
+                assertNotNull("btnRemoveAds must exist for $tag", btnRemoveAds)
                 assertEquals("Language button label mismatch for $tag", expectedLangBtn, btnLang.text.toString())
                 assertEquals("Save button label mismatch for $tag", expectedSaveBtn, btnSave.text.toString())
+                assertTrue("btnRemoveAds text blank for $tag", btnRemoveAds.text.isNotBlank())
             }
             assertEquals("All 5 locales should provide distinct app_name translations", 5, seenAppNames.size)
         } finally {
@@ -274,6 +289,50 @@ class QrGeneratorRuntimeTest {
         assertEquals(initialBannerLeft + 12, adBanner.paddingLeft)
         assertEquals(initialBannerRight + 16, adBanner.paddingRight)
         assertEquals(initialBannerBottom + 48, adBanner.paddingBottom)
+    }
+
+    @Test
+    fun adFreeBilling_constantsPersistenceAndUiToggleWorkCleanly() {
+        assertEquals("allpick_ad_free", AdFreeBillingManager.PRODUCT_ID_AD_FREE)
+        assertEquals("monthly", AdFreeBillingManager.BASE_PLAN_MONTHLY)
+        assertEquals("yearly", AdFreeBillingManager.BASE_PLAN_YEARLY)
+
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        try {
+            AdFreeBillingManager.setAdFree(ctx, false)
+            assertFalse(AdFreeBillingManager.isAdFree(ctx))
+
+            val defaultActivity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+            val defaultBanner = defaultActivity.findViewById<View>(R.id.adBannerContainer)
+            val defaultBtn = defaultActivity.findViewById<Button>(R.id.btnRemoveAds)
+            assertEquals(View.VISIBLE, defaultBanner.visibility)
+            assertEquals(defaultActivity.getString(R.string.btn_remove_ads), defaultBtn.text.toString())
+
+            // Pre-use interstitial immediately proceeds once in Robolectric
+            val proceedCount = AtomicInteger(0)
+            AdManager.showBeforeAction(defaultActivity) {
+                proceedCount.incrementAndGet()
+            }
+            assertEquals(1, proceedCount.get())
+
+            // Dialog opens cleanly in Robolectric
+            AdFreeDialog.show(defaultActivity)
+
+            // Verify SharedPreferences persistence & immediate ad-free UI update
+            AdFreeBillingManager.setAdFree(ctx, true)
+            assertTrue(AdFreeBillingManager.isAdFree(ctx))
+            val prefs = ctx.getSharedPreferences("allpick_billing_prefs", Context.MODE_PRIVATE)
+            assertTrue(prefs.getBoolean("is_ad_free", false))
+
+            val adFreeActivity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+            assertEquals(View.GONE, adFreeActivity.findViewById<View>(R.id.adBannerContainer).visibility)
+            assertEquals(
+                adFreeActivity.getString(R.string.btn_remove_ads_active),
+                adFreeActivity.findViewById<Button>(R.id.btnRemoveAds).text.toString()
+            )
+        } finally {
+            AdFreeBillingManager.setAdFree(ctx, false)
+        }
     }
 
     private fun collectButtons(view: View, out: MutableList<Button>) {
