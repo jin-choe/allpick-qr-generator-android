@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tạo mã QR</string>
+    <string name="header_title">Allpick QR Studio</string>
+    <string name="header_subtitle">URL · Wi-Fi · Danh thiếp · Lưu PNG HD</string>
+    <string name="btn_scan_qr">Quét QR</string>
+    <string name="lang_button_default">🌐 VI</string>
+    <string name="lang_dialog_title">Chọn ngôn ngữ</string>
+    <string name="cd_language_switch">Đổi ngôn ngữ</string>
+    <string name="cd_qr_preview">Xem trước mã QR vừa tạo</string>
+
+    <string name="label_export_resolution">Độ phân giải xuất</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">Lưu PNG</string>
+    <string name="btn_share">Chia sẻ</string>
+    <string name="btn_copy">Sao chép</string>
+
+    <string name="section_qr_type">1. Chọn loại mã QR</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">Danh thiếp</string>
+    <string name="type_phone">Điện thoại</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">Email</string>
+    <string name="type_text">Văn bản</string>
+
+    <string name="hint_url">https://example.com hoặc liên kết blog / YouTube</string>
+    <string name="hint_wifi_ssid">Tên Wi-Fi (SSID)</string>
+    <string name="hint_wifi_password">Mật khẩu Wi-Fi</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">Không mật khẩu</string>
+    <string name="wifi_hidden">Mạng ẩn (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">Họ tên (VD: Nguyễn Minh Anh)</string>
+    <string name="hint_vcard_phone">Số điện thoại (VD: 0912-345-678)</string>
+    <string name="hint_vcard_email">Email (tùy chọn)</string>
+    <string name="hint_vcard_org">Công ty / Cửa hàng (tùy chọn)</string>
+    <string name="hint_vcard_title">Chức vụ (tùy chọn)</string>
+    <string name="hint_vcard_website">Trang web / Mạng xã hội (tùy chọn)</string>
+
+    <string name="hint_phone_number">Số điện thoại (VD: 0912-345-678)</string>
+    <string name="hint_sms_number">Số người nhận (VD: 0912-345-678)</string>
+    <string name="hint_sms_body">Nội dung SMS soạn sẵn (tùy chọn)</string>
+    <string name="hint_email_to">Địa chỉ email người nhận</string>
+    <string name="hint_email_subject">Chủ đề (tùy chọn)</string>
+    <string name="hint_email_body">Nội dung thư (tùy chọn)</string>
+    <string name="hint_plain_text">Nhập văn bản, mã giảm giá, ghi chú hoặc thông tin</string>
+
+    <string name="section_design">2. Kiểu dáng · Logo · Chú thích</string>
+    <string name="label_color_theme">Bảng màu</string>
+    <string name="preset_classic">Cổ điển</string>
+    <string name="preset_indigo">Chàm</string>
+    <string name="preset_emerald">Ngọc lục</string>
+    <string name="preset_rose">Hồng</string>
+    <string name="preset_violet">Tím</string>
+    <string name="preset_dark">Tối</string>
+
+    <string name="label_dot_style">Kiểu chấm</string>
+    <string name="dot_square">Vuông</string>
+    <string name="dot_rounded">Bo góc</string>
+    <string name="dot_circle">Tròn</string>
+
+    <string name="label_ecc">Sửa lỗi (tự động mức H khi có logo/nhãn)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">Chọn ảnh logo ở giữa</string>
+    <string name="btn_change_logo_applied">Đổi logo (đã áp dụng)</string>
+    <string name="btn_clear_logo">Xóa</string>
+    <string name="hint_center_badge">Nhãn chữ ở giữa (tối đa 8 ký tự, VD: Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">Chú thích bên dưới (tùy chọn, VD: Quét để vào Wi-Fi miễn phí)</string>
+
+    <string name="history_title_default">Lịch sử mã QR gần đây (0)</string>
+    <string name="history_title_format">Lịch sử mã QR gần đây (%1$d)</string>
+    <string name="history_empty">Chạm Lưu PNG để tự động lưu mã QR trên máy và mở lại bất cứ lúc nào.</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">Mở công cụ web miễn phí Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">Chính sách quyền riêng tư · Tạo QR 100% cục bộ trên máy</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">Danh thiếp: %1$s</string>
+    <string name="title_phone_format">Điện thoại: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">Email: %1$s</string>
+    <string name="default_wifi_network">Mạng</string>
+    <string name="default_vcard_contact">Liên hệ</string>
+    <string name="default_qr_title">Mã QR</string>
+
+    <string name="payload_preview_placeholder">[%1$s] Nhập nội dung để cập nhật ngay (xem trước mẫu)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">Vui lòng nhập nội dung cho mã QR trước.</string>
+    <string name="toast_saved_gallery">Đã lưu vào Thư viện (Pictures/AllpickQR)! (%1$dpx)</string>
+    <string name="toast_save_failed">Lưu thất bại: %1$s</string>
+    <string name="error_check_storage">Kiểm tra quyền truy cập hoặc dung lượng trống</string>
+    <string name="toast_enter_content_share">Vui lòng nhập nội dung QR để chia sẻ trước.</string>
+    <string name="toast_share_create_failed">Không thể tạo ảnh để chia sẻ.</string>
+    <string name="share_text_default">Mã QR được tạo bằng Allpick Tạo mã QR miễn phí</string>
+    <string name="share_chooser_title">Chia sẻ ảnh mã QR</string>
+    <string name="toast_nothing_to_copy">Không có nội dung để sao chép.</string>
+    <string name="toast_copied_clipboard">Đã sao chép dữ liệu QR vào bộ nhớ tạm.</string>
+    <string name="toast_logo_applied">Đã áp dụng logo giữa (đã bật sửa lỗi mức H).</string>
+    <string name="toast_image_load_failed">Không thể tải ảnh đã chọn.</string>
+    <string name="toast_scan_empty">Không thể đọc nội dung mã QR.</string>
+    <string name="toast_scanner_preparing">Trình quét QR của Google đang sẵn sàng. Vui lòng thử lại sau giây lát.</string>
+    <string name="dialog_scan_result_title">Kết quả quét QR</string>
+    <string name="toast_scan_copied">Đã sao chép kết quả quét.</string>
+    <string name="dialog_scan_create_qr">Tạo QR từ nội dung này</string>
+    <string name="dialog_scan_open_link">Mở liên kết</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_delete">Xóa</string>
+    <string name="toast_history_restored">Đã khôi phục cài đặt QR từ lịch sử.</string>
+    <string name="toast_cannot_open_browser">Không thể mở trình duyệt.</string>
+
+    <string name="cross_promo_title">Thêm ứng dụng Allpick miễn phí</string>
+    <string name="cross_promo_subtitle">Tải trực tiếp từ Google Play</string>
+    <string name="cross_promo_cta">Tải trên Google Play →</string>
+
+    <string name="error_gallery_entry">Không thể tạo mục trong thư viện</string>
+    <string name="error_png_encode">Mã hóa PNG thất bại</string>
+    <string name="error_open_output_stream">Không thể mở luồng ghi tệp</string>
+    <string name="error_save_generic">Lỗi lưu tệp</string>
+
+    <string name="btn_remove_ads">Gỡ quảng cáo</string>
+    <string name="btn_remove_ads_active">Đã gỡ quảng cáo</string>
+    <string name="ad_free_dialog_title">Trải nghiệm không quảng cáo</string>
+    <string name="ad_free_dialog_subtitle">Loại bỏ toàn bộ biểu ngữ và quảng cáo toàn màn hình trong Tạo mã QR. Hủy bất cứ lúc nào trên Google Play.</string>
+    <string name="ad_free_active_badge">✓ Gói không quảng cáo đang hoạt động</string>
+    <string name="ad_free_plan_monthly_title">Gói hàng tháng</string>
+    <string name="ad_free_plan_monthly_desc">Thanh toán hàng tháng · Tự động gia hạn</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / tháng</string>
+    <string name="ad_free_price_monthly_format">%1$s / tháng</string>
+    <string name="ad_free_plan_yearly_title">Gói hàng năm</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">GIẢM 50%</string>
+    <string name="ad_free_plan_yearly_desc">Tiết kiệm nhất · Thanh toán theo năm</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / năm</string>
+    <string name="ad_free_price_yearly_format">%1$s / năm</string>
+    <string name="ad_free_restore">Khôi phục giao dịch</string>
+    <string name="ad_free_restore_success">Đã khôi phục gói không quảng cáo!</string>
+    <string name="ad_free_restore_none">Không tìm thấy gói đăng ký đang hoạt động.</string>
+    <string name="ad_free_already_active">Gói không quảng cáo đã được kích hoạt.</string>
+    <string name="ad_free_activated">Cảm ơn bạn! Toàn bộ quảng cáo đã được gỡ bỏ.</string>
+    <string name="billing_not_ready">Đang tải Google Play Billing. Vui lòng thử lại sau giây lát.</string>
+</resources>

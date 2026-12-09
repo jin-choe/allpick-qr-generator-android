@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Generador QR</string>
+    <string name="header_title">Allpick QR Studio</string>
+    <string name="header_subtitle">URL · Wi-Fi · vCard · Guardar PNG HD</string>
+    <string name="btn_scan_qr">Escanear</string>
+    <string name="lang_button_default">🌐 ES</string>
+    <string name="lang_dialog_title">Seleccionar idioma</string>
+    <string name="cd_language_switch">Cambiar idioma</string>
+    <string name="cd_qr_preview">Vista previa del código QR generado</string>
+
+    <string name="label_export_resolution">Tamaño de exportación</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">Guardar PNG</string>
+    <string name="btn_share">Compartir</string>
+    <string name="btn_copy">Copiar</string>
+
+    <string name="section_qr_type">1. Elige el tipo de código QR</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">vCard</string>
+    <string name="type_phone">Teléfono</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">Correo</string>
+    <string name="type_text">Texto</string>
+
+    <string name="hint_url">https://example.com o enlace de blog / YouTube</string>
+    <string name="hint_wifi_ssid">Nombre de Wi-Fi (SSID)</string>
+    <string name="hint_wifi_password">Contraseña de Wi-Fi</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">Sin clave</string>
+    <string name="wifi_hidden">Red oculta (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">Nombre (ej., Carlos García)</string>
+    <string name="hint_vcard_phone">Teléfono (ej., +34-600-000-000)</string>
+    <string name="hint_vcard_email">Correo electrónico (opcional)</string>
+    <string name="hint_vcard_org">Empresa / tienda (opcional)</string>
+    <string name="hint_vcard_title">Cargo (opcional)</string>
+    <string name="hint_vcard_website">Sitio web / red social (opcional)</string>
+
+    <string name="hint_phone_number">Número de teléfono (ej., +34-600-000-000)</string>
+    <string name="hint_sms_number">Número del destinatario (ej., +34-600-000-000)</string>
+    <string name="hint_sms_body">Mensaje SMS predefinido (opcional)</string>
+    <string name="hint_email_to">Correo del destinatario</string>
+    <string name="hint_email_subject">Asunto (opcional)</string>
+    <string name="hint_email_body">Cuerpo del mensaje (opcional)</string>
+    <string name="hint_plain_text">Ingresa texto libre, código de cupón, notas o información</string>
+
+    <string name="section_design">2. Estilo · Logo · Leyenda</string>
+    <string name="label_color_theme">Tema de color</string>
+    <string name="preset_classic">Clásico</string>
+    <string name="preset_indigo">Índigo</string>
+    <string name="preset_emerald">Esmeralda</string>
+    <string name="preset_rose">Rosa</string>
+    <string name="preset_violet">Violeta</string>
+    <string name="preset_dark">Oscuro</string>
+
+    <string name="label_dot_style">Patrón de puntos</string>
+    <string name="dot_square">Cuadrado</string>
+    <string name="dot_rounded">Redondeado</string>
+    <string name="dot_circle">Círculo</string>
+
+    <string name="label_ecc">Corrección de errores (Auto H con logo/insignia)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">Elegir imagen de logo central</string>
+    <string name="btn_change_logo_applied">Cambiar logo (aplicado)</string>
+    <string name="btn_clear_logo">Quitar</string>
+    <string name="hint_center_badge">Insignia de texto central (máx. 8 car., ej., Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">Leyenda inferior (opcional, ej., Escanea para Wi-Fi gratis)</string>
+
+    <string name="history_title_default">Historial reciente de QR (0)</string>
+    <string name="history_title_format">Historial reciente de QR (%1$d)</string>
+    <string name="history_empty">Toca Guardar PNG para almacenar los códigos QR localmente y recargarlos en cualquier momento.</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">Abrir herramientas web gratis de Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">Política de privacidad · Generación QR 100% local</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">vCard: %1$s</string>
+    <string name="title_phone_format">Teléfono: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">Correo: %1$s</string>
+    <string name="default_wifi_network">Red</string>
+    <string name="default_vcard_contact">Contacto</string>
+    <string name="default_qr_title">Código QR</string>
+
+    <string name="payload_preview_placeholder">[%1$s] Ingresa contenido para actualizar al instante (ejemplo)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">Ingresa primero el contenido del código QR.</string>
+    <string name="toast_saved_gallery">Guardado en la galería (Pictures/AllpickQR) (%1$dpx)</string>
+    <string name="toast_save_failed">Error al guardar: %1$s</string>
+    <string name="error_check_storage">Comprueba los permisos o el espacio de almacenamiento</string>
+    <string name="toast_enter_content_share">Ingresa primero el contenido del QR para compartir.</string>
+    <string name="toast_share_create_failed">No se pudo crear la imagen para compartir.</string>
+    <string name="share_text_default">Código QR creado con Allpick Generador QR Gratis</string>
+    <string name="share_chooser_title">Compartir imagen de código QR</string>
+    <string name="toast_nothing_to_copy">No hay contenido para copiar.</string>
+    <string name="toast_copied_clipboard">Datos del QR copiados al portapapeles.</string>
+    <string name="toast_logo_applied">Logo central aplicado (corrección de errores H activada).</string>
+    <string name="toast_image_load_failed">No se pudo cargar la imagen seleccionada.</string>
+    <string name="toast_scan_empty">No se pudo leer el contenido del código QR.</string>
+    <string name="toast_scanner_preparing">El escáner QR de Google se está preparando. Inténtalo de nuevo en unos instantes.</string>
+    <string name="dialog_scan_result_title">Resultado del escaneo QR</string>
+    <string name="toast_scan_copied">Resultado del escaneo copiado al portapapeles.</string>
+    <string name="dialog_scan_create_qr">Crear QR con esto</string>
+    <string name="dialog_scan_open_link">Abrir enlace</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="toast_history_restored">Configuración del QR restaurada del historial.</string>
+    <string name="toast_cannot_open_browser">No se pudo abrir el navegador.</string>
+
+    <string name="cross_promo_title">Más apps gratuitas de Allpick</string>
+    <string name="cross_promo_subtitle">Descarga directamente desde Google Play</string>
+    <string name="cross_promo_cta">Obtener en Google Play →</string>
+
+    <string name="error_gallery_entry">No se pudo crear la entrada en la galería</string>
+    <string name="error_png_encode">Error al codificar el PNG</string>
+    <string name="error_open_output_stream">No se pudo abrir el flujo de salida</string>
+    <string name="error_save_generic">Error al guardar</string>
+
+    <string name="btn_remove_ads">Quitar anuncios</string>
+    <string name="btn_remove_ads_active">Sin anuncios activo</string>
+    <string name="ad_free_dialog_title">Usar sin anuncios</string>
+    <string name="ad_free_dialog_subtitle">Elimina todos los banners y anuncios de pantalla completa en Generador QR. Cancela cuando quieras en Google Play.</string>
+    <string name="ad_free_active_badge">✓ Suscripción sin anuncios activa</string>
+    <string name="ad_free_plan_monthly_title">Plan mensual</string>
+    <string name="ad_free_plan_monthly_desc">Facturación mensual · Renovación automática</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / mes</string>
+    <string name="ad_free_price_monthly_format">%1$s / mes</string>
+    <string name="ad_free_plan_yearly_title">Plan anual</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">50% DTO.</string>
+    <string name="ad_free_plan_yearly_desc">Mejor valor · Facturación anual</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / año</string>
+    <string name="ad_free_price_yearly_format">%1$s / año</string>
+    <string name="ad_free_restore">Restaurar compras</string>
+    <string name="ad_free_restore_success">¡Suscripción sin anuncios restaurada!</string>
+    <string name="ad_free_restore_none">No se encontró ninguna suscripción activa.</string>
+    <string name="ad_free_already_active">La suscripción sin anuncios ya está activa.</string>
+    <string name="ad_free_activated">¡Gracias! Se han eliminado todos los anuncios.</string>
+    <string name="billing_not_ready">Google Play Billing se está cargando. Inténtalo de nuevo en un momento.</string>
+</resources>

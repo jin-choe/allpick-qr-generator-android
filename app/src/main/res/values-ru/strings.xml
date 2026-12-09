@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Генератор QR</string>
+    <string name="header_title">Allpick QR Студия</string>
+    <string name="header_subtitle">URL · Wi-Fi · vCard · Сохранение HD PNG</string>
+    <string name="btn_scan_qr">Скан QR</string>
+    <string name="lang_button_default">🌐 RU</string>
+    <string name="lang_dialog_title">Выбор языка</string>
+    <string name="cd_language_switch">Сменить язык</string>
+    <string name="cd_qr_preview">Предпросмотр созданного QR-кода</string>
+
+    <string name="label_export_resolution">Размер экспорта</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">Сохранить PNG</string>
+    <string name="btn_share">Поделиться</string>
+    <string name="btn_copy">Копировать</string>
+
+    <string name="section_qr_type">1. Выберите тип QR-кода</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">Визитка</string>
+    <string name="type_phone">Телефон</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">Почта</string>
+    <string name="type_text">Текст</string>
+
+    <string name="hint_url">https://example.com или ссылка на блог / YouTube</string>
+    <string name="hint_wifi_ssid">Имя сети Wi-Fi (SSID)</string>
+    <string name="hint_wifi_password">Пароль Wi-Fi</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">Без пароля</string>
+    <string name="wifi_hidden">Скрытая сеть (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">Имя (напр., Алексей Иванов)</string>
+    <string name="hint_vcard_phone">Телефон (напр., +7-900-123-45-67)</string>
+    <string name="hint_vcard_email">Эл. почта (необязательно)</string>
+    <string name="hint_vcard_org">Компания / магазин (необязательно)</string>
+    <string name="hint_vcard_title">Должность (необязательно)</string>
+    <string name="hint_vcard_website">Сайт / соцсети (необязательно)</string>
+
+    <string name="hint_phone_number">Номер телефона (напр., +7-900-123-45-67)</string>
+    <string name="hint_sms_number">Номер получателя (напр., +7-900-123-45-67)</string>
+    <string name="hint_sms_body">Текст SMS по умолчанию (необязательно)</string>
+    <string name="hint_email_to">Эл. почта получателя</string>
+    <string name="hint_email_subject">Тема (необязательно)</string>
+    <string name="hint_email_body">Текст письма (необязательно)</string>
+    <string name="hint_plain_text">Введите текст, промокод, заметку или информацию</string>
+
+    <string name="section_design">2. Стиль · Логотип · Подпись</string>
+    <string name="label_color_theme">Цветовая тема</string>
+    <string name="preset_classic">Классика</string>
+    <string name="preset_indigo">Индиго</string>
+    <string name="preset_emerald">Изумруд</string>
+    <string name="preset_rose">Роза</string>
+    <string name="preset_violet">Фиолет</string>
+    <string name="preset_dark">Тёмная</string>
+
+    <string name="label_dot_style">Стиль точек</string>
+    <string name="dot_square">Квадрат</string>
+    <string name="dot_rounded">Скруглён.</string>
+    <string name="dot_circle">Круг</string>
+
+    <string name="label_ecc">Коррекция ошибок (авто H при лого/бейдже)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">Выбрать логотип в центре</string>
+    <string name="btn_change_logo_applied">Сменить лого (применено)</string>
+    <string name="btn_clear_logo">Убрать</string>
+    <string name="hint_center_badge">Текст в центре (до 8 симв., напр., Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">Нижняя подпись (необяз., напр., Сканируйте для Wi-Fi)</string>
+
+    <string name="history_title_default">История QR-кодов (0)</string>
+    <string name="history_title_format">История QR-кодов (%1$d)</string>
+    <string name="history_empty">Нажмите «Сохранить PNG», чтобы локально сохранить QR-код и быстро открыть его позже.</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">Открыть бесплатные веб-инструменты Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">Политика конфиденциальности · 100% локальная генерация</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">Визитка: %1$s</string>
+    <string name="title_phone_format">Телефон: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">Почта: %1$s</string>
+    <string name="default_wifi_network">Сеть</string>
+    <string name="default_vcard_contact">Контакт</string>
+    <string name="default_qr_title">QR-код</string>
+
+    <string name="payload_preview_placeholder">[%1$s] Введите данные для обновления (образец)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">Сначала введите содержимое для QR-кода.</string>
+    <string name="toast_saved_gallery">Сохранено в галерею (Pictures/AllpickQR)! (%1$dpx)</string>
+    <string name="toast_save_failed">Ошибка сохранения: %1$s</string>
+    <string name="error_check_storage">Проверьте разрешения или свободное место</string>
+    <string name="toast_enter_content_share">Сначала введите содержимое QR-кода для отправки.</string>
+    <string name="toast_share_create_failed">Не удалось создать изображение для отправки.</string>
+    <string name="share_text_default">QR-код создан в бесплатном приложении Allpick QR</string>
+    <string name="share_chooser_title">Поделиться изображением QR-кода</string>
+    <string name="toast_nothing_to_copy">Нет данных для копирования.</string>
+    <string name="toast_copied_clipboard">Данные QR-кода скопированы в буфер обмена.</string>
+    <string name="toast_logo_applied">Логотип применён (включена коррекция ошибок H).</string>
+    <string name="toast_image_load_failed">Не удалось загрузить выбранное изображение.</string>
+    <string name="toast_scan_empty">Не удалось распознать содержимое QR-кода.</string>
+    <string name="toast_scanner_preparing">Google QR-сканер готовится к работе. Повторите попытку позже.</string>
+    <string name="dialog_scan_result_title">Результат сканирования QR</string>
+    <string name="toast_scan_copied">Результат сканирования скопирован.</string>
+    <string name="dialog_scan_create_qr">Создать QR из этого</string>
+    <string name="dialog_scan_open_link">Открыть ссылку</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_delete">Удалить</string>
+    <string name="toast_history_restored">Настройки QR восстановлены из истории.</string>
+    <string name="toast_cannot_open_browser">Не удалось открыть браузер.</string>
+
+    <string name="cross_promo_title">Другие бесплатные приложения Allpick</string>
+    <string name="cross_promo_subtitle">Скачивайте напрямую из Google Play</string>
+    <string name="cross_promo_cta">Открыть в Google Play →</string>
+
+    <string name="error_gallery_entry">Не удалось создать запись в галерее</string>
+    <string name="error_png_encode">Ошибка кодирования PNG</string>
+    <string name="error_open_output_stream">Не удалось открыть поток записи</string>
+    <string name="error_save_generic">Ошибка сохранения</string>
+
+    <string name="btn_remove_ads">Убрать рекламу</string>
+    <string name="btn_remove_ads_active">Без рекламы активно</string>
+    <string name="ad_free_dialog_title">Отключить рекламу</string>
+    <string name="ad_free_dialog_subtitle">Уберите все баннеры и полноэкранную рекламу в Генераторе QR. Отмена в любое время в Google Play.</string>
+    <string name="ad_free_active_badge">✓ Подписка «Без рекламы» активна</string>
+    <string name="ad_free_plan_monthly_title">Месячный план</string>
+    <string name="ad_free_plan_monthly_desc">Ежемесячное списание · Автопродление</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / мес.</string>
+    <string name="ad_free_price_monthly_format">%1$s / мес.</string>
+    <string name="ad_free_plan_yearly_title">Годовой план</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">СКИДКА 50%</string>
+    <string name="ad_free_plan_yearly_desc">Выгоднее всего · Оплата раз в год</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / год</string>
+    <string name="ad_free_price_yearly_format">%1$s / год</string>
+    <string name="ad_free_restore">Восстановить покупки</string>
+    <string name="ad_free_restore_success">Подписка без рекламы восстановлена!</string>
+    <string name="ad_free_restore_none">Активная подписка не найдена.</string>
+    <string name="ad_free_already_active">Подписка без рекламы уже активна.</string>
+    <string name="ad_free_activated">Спасибо! Вся реклама отключена.</string>
+    <string name="billing_not_ready">Загрузка Google Play Billing. Повторите попытку через секунду.</string>
+</resources>

@@ -176,15 +176,20 @@ class QrGeneratorRuntimeTest {
     }
 
     @Test
-    fun allFiveLocales_loadStringsAndLaunchMainActivityCleanly() {
+    fun allTenLocales_loadStringsAndLaunchMainActivityCleanly() {
         assertEquals(
-            listOf("en", "ko", "zh", "ja", "hi"),
+            listOf("en", "ko", "zh", "ja", "hi", "ru", "es", "pt", "vi", "th"),
             LocaleHelper.SUPPORTED_LANGUAGES.map { it.tag }
         )
         assertEquals("ko", LocaleHelper.normalizeTag("ko-KR"))
         assertEquals("zh", LocaleHelper.normalizeTag("zh-Hans-CN"))
         assertEquals("ja", LocaleHelper.normalizeTag("ja-JP"))
         assertEquals("hi", LocaleHelper.normalizeTag("hi-IN"))
+        assertEquals("ru", LocaleHelper.normalizeTag("ru-RU"))
+        assertEquals("es", LocaleHelper.normalizeTag("es-ES"))
+        assertEquals("pt", LocaleHelper.normalizeTag("pt-BR"))
+        assertEquals("vi", LocaleHelper.normalizeTag("vi-VN"))
+        assertEquals("th", LocaleHelper.normalizeTag("th-TH"))
         assertEquals("en", LocaleHelper.normalizeTag("fr-FR"))
 
         val localeChecks = listOf(
@@ -192,7 +197,12 @@ class QrGeneratorRuntimeTest {
             Triple("ko", "🌐 KO", "PNG 저장"),
             Triple("zh", "🌐 中文", "保存 PNG"),
             Triple("ja", "🌐 日本語", "PNG保存"),
-            Triple("hi", "🌐 हिन्दी", "PNG सेव")
+            Triple("hi", "🌐 हिन्दी", "PNG सेव"),
+            Triple("ru", "🌐 RU", "Сохранить PNG"),
+            Triple("es", "🌐 ES", "Guardar PNG"),
+            Triple("pt", "🌐 PT", "Salvar PNG"),
+            Triple("vi", "🌐 VI", "Lưu PNG"),
+            Triple("th", "🌐 ไทย", "บันทึก PNG")
         )
 
         val baseCtx = ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -236,7 +246,7 @@ class QrGeneratorRuntimeTest {
                 assertEquals("Save button label mismatch for $tag", expectedSaveBtn, btnSave.text.toString())
                 assertTrue("btnRemoveAds text blank for $tag", btnRemoveAds.text.isNotBlank())
             }
-            assertEquals("All 5 locales should provide distinct app_name translations", 5, seenAppNames.size)
+            assertEquals("All 10 locales should provide distinct app_name translations", 10, seenAppNames.size)
         } finally {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
             RuntimeEnvironment.setQualifiers("en-w360dp-h800dp-xhdpi")

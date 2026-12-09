@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">สร้าง QR โค้ด</string>
+    <string name="header_title">Allpick QR สตูดิโอ</string>
+    <string name="header_subtitle">URL · Wi-Fi · นามบัตร · บันทึก PNG คมชัด</string>
+    <string name="btn_scan_qr">สแกน QR</string>
+    <string name="lang_button_default">🌐 ไทย</string>
+    <string name="lang_dialog_title">เลือกภาษา</string>
+    <string name="cd_language_switch">เปลี่ยนภาษา</string>
+    <string name="cd_qr_preview">ตัวอย่าง QR โค้ดที่สร้าง</string>
+
+    <string name="label_export_resolution">ขนาดที่บันทึก</string>
+    <string name="size_1024">1024px</string>
+    <string name="size_2048">2048px</string>
+    <string name="btn_save_png">บันทึก PNG</string>
+    <string name="btn_share">แชร์</string>
+    <string name="btn_copy">คัดลอก</string>
+
+    <string name="section_qr_type">1. เลือกประเภท QR โค้ด</string>
+    <string name="type_url">URL</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_vcard">นามบัตร</string>
+    <string name="type_phone">โทรศัพท์</string>
+    <string name="type_sms">SMS</string>
+    <string name="type_email">อีเมล</string>
+    <string name="type_text">ข้อความ</string>
+
+    <string name="hint_url">https://example.com หรือลิงก์บล็อก / YouTube</string>
+    <string name="hint_wifi_ssid">ชื่อ Wi-Fi (SSID)</string>
+    <string name="hint_wifi_password">รหัสผ่าน Wi-Fi</string>
+    <string name="wifi_sec_wpa">WPA/2/3</string>
+    <string name="wifi_sec_wep">WEP</string>
+    <string name="wifi_sec_open">ไม่มีรหัส</string>
+    <string name="wifi_hidden">เครือข่ายที่ซ่อนอยู่ (Hidden SSID)</string>
+
+    <string name="hint_vcard_name">ชื่อ (เช่น สมชาย ใจดี)</string>
+    <string name="hint_vcard_phone">เบอร์โทรศัพท์ (เช่น 081-234-5678)</string>
+    <string name="hint_vcard_email">อีเมล (ไม่บังคับ)</string>
+    <string name="hint_vcard_org">บริษัท / ร้านค้า (ไม่บังคับ)</string>
+    <string name="hint_vcard_title">ตำแหน่งงาน (ไม่บังคับ)</string>
+    <string name="hint_vcard_website">เว็บไซต์ / ลิงก์โซเชียล (ไม่บังคับ)</string>
+
+    <string name="hint_phone_number">เบอร์โทรศัพท์ (เช่น 081-234-5678)</string>
+    <string name="hint_sms_number">เบอร์ผู้รับ (เช่น 081-234-5678)</string>
+    <string name="hint_sms_body">ข้อความ SMS ล่วงหน้า (ไม่บังคับ)</string>
+    <string name="hint_email_to">อีเมลผู้รับ</string>
+    <string name="hint_email_subject">หัวข้อ (ไม่บังคับ)</string>
+    <string name="hint_email_body">เนื้อหาข้อความ (ไม่บังคับ)</string>
+    <string name="hint_plain_text">พิมพ์ข้อความ รหัสคูปอง บันทึก หรือข้อมูลต่างๆ</string>
+
+    <string name="section_design">2. สไตล์ · โลโก้ · คำบรรยาย</string>
+    <string name="label_color_theme">ธีมสี</string>
+    <string name="preset_classic">คลาสสิก</string>
+    <string name="preset_indigo">คราม</string>
+    <string name="preset_emerald">มรกต</string>
+    <string name="preset_rose">กุหลาบ</string>
+    <string name="preset_violet">ม่วง</string>
+    <string name="preset_dark">โหมดมืด</string>
+
+    <string name="label_dot_style">รูปแบบจุด</string>
+    <string name="dot_square">สี่เหลี่ยม</string>
+    <string name="dot_rounded">มุมมน</string>
+    <string name="dot_circle">วงกลม</string>
+
+    <string name="label_ecc">ระดับแก้ข้อผิดพลาด (ตั้ง H อัตโนมัติเมื่อใส่โลโก้/ป้าย)</string>
+    <string name="ecc_l" formatted="false">L 7%</string>
+    <string name="ecc_m" formatted="false">M 15%</string>
+    <string name="ecc_q" formatted="false">Q 25%</string>
+    <string name="ecc_h" formatted="false">H 30%</string>
+
+    <string name="btn_pick_logo">เลือกรูปโลโก้ตรงกลาง</string>
+    <string name="btn_change_logo_applied">เปลี่ยนโลโก้ (ใช้งานอยู่)</string>
+    <string name="btn_clear_logo">ล้าง</string>
+    <string name="hint_center_badge">ป้ายข้อความตรงกลาง (สูงสุด 8 ตัวอักษร เช่น Wi-Fi / MENU)</string>
+    <string name="hint_bottom_caption">คำบรรยายด้านล่าง (ไม่บังคับ เช่น สแกนเพื่อรับ Wi-Fi ฟรี)</string>
+
+    <string name="history_title_default">ประวัติ QR ล่าสุด (0)</string>
+    <string name="history_title_format">ประวัติ QR ล่าสุด (%1$d)</string>
+    <string name="history_empty">แตะบันทึก PNG เพื่อจัดเก็บ QR โค้ดไว้ในเครื่องอัตโนมัติ และเปิดใช้งานใหม่ได้ตลอดเวลา</string>
+    <string name="history_item_title_format">[%1$s] %2$s</string>
+
+    <string name="footer_web_tools">เปิดเครื่องมือเว็บฟรีของ Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">นโยบายความเป็นส่วนตัว · สร้าง QR ในเครื่อง 100%</string>
+
+    <string name="title_wifi_format">Wi-Fi: %1$s</string>
+    <string name="title_vcard_format">นามบัตร: %1$s</string>
+    <string name="title_phone_format">โทรศัพท์: %1$s</string>
+    <string name="title_sms_format">SMS: %1$s</string>
+    <string name="title_email_format">อีเมล: %1$s</string>
+    <string name="default_wifi_network">เครือข่าย</string>
+    <string name="default_vcard_contact">ผู้ติดต่อ</string>
+    <string name="default_qr_title">QR โค้ด</string>
+
+    <string name="payload_preview_placeholder">[%1$s] พิมพ์เนื้อหาเพื่ออัปเดตทันที (ตัวอย่างแสดงผล)</string>
+    <string name="payload_preview_format">[%1$s] %2$s</string>
+
+    <string name="toast_enter_content_first">กรุณากรอกเนื้อหาสำหรับ QR โค้ดก่อน</string>
+    <string name="toast_saved_gallery">บันทึกลงแกลเลอรี (Pictures/AllpickQR) แล้ว! (%1$dpx)</string>
+    <string name="toast_save_failed">บันทึกไม่สำเร็จ: %1$s</string>
+    <string name="error_check_storage">โปรดตรวจสอบสิทธิ์หรือพื้นที่จัดเก็บ</string>
+    <string name="toast_enter_content_share">กรุณากรอกเนื้อหา QR ก่อนแชร์</string>
+    <string name="toast_share_create_failed">สร้างรูปภาพสำหรับแชร์ไม่สำเร็จ</string>
+    <string name="share_text_default">QR โค้ดที่สร้างด้วยแอปฟรี Allpick สร้าง QR โค้ด</string>
+    <string name="share_chooser_title">แชร์รูปภาพ QR โค้ด</string>
+    <string name="toast_nothing_to_copy">ไม่มีเนื้อหาให้คัดลอก</string>
+    <string name="toast_copied_clipboard">คัดลอกข้อมูล QR ไปยังคลิปบอร์ดแล้ว</string>
+    <string name="toast_logo_applied">ใช้โลโก้ตรงกลางแล้ว (เปิดระดับแก้ข้อผิดพลาด H อัตโนมัติ)</string>
+    <string name="toast_image_load_failed">ไม่สามารถโหลดรูปภาพที่เลือกได้</string>
+    <string name="toast_scan_empty">ไม่สามารถอ่านเนื้อหาจาก QR โค้ดได้</string>
+    <string name="toast_scanner_preparing">กำลังเตรียมเครื่องสแกน QR ของ Google กรุณาลองใหม่ในอีกสักครู่</string>
+    <string name="dialog_scan_result_title">ผลการสแกน QR</string>
+    <string name="toast_scan_copied">คัดลอกผลการสแกนแล้ว</string>
+    <string name="dialog_scan_create_qr">สร้าง QR จากข้อมูลนี้</string>
+    <string name="dialog_scan_open_link">เปิดลิงก์</string>
+    <string name="action_close">ปิด</string>
+    <string name="action_delete">ลบ</string>
+    <string name="toast_history_restored">กู้คืนการตั้งค่า QR จากประวัติแล้ว</string>
+    <string name="toast_cannot_open_browser">ไม่สามารถเปิดเบราว์เซอร์ได้</string>
+
+    <string name="cross_promo_title">แอปฟรีอื่นๆ จาก Allpick</string>
+    <string name="cross_promo_subtitle">ดาวน์โหลดได้ทันทีจาก Google Play</string>
+    <string name="cross_promo_cta">รับบน Google Play →</string>
+
+    <string name="error_gallery_entry">สร้างรายการในแกลเลอรีไม่สำเร็จ</string>
+    <string name="error_png_encode">เข้ารหัส PNG ไม่สำเร็จ</string>
+    <string name="error_open_output_stream">เปิดสตรีมสำหรับบันทึกไม่สำเร็จ</string>
+    <string name="error_save_generic">ข้อผิดพลาดในการบันทึก</string>
+
+    <string name="btn_remove_ads">ลบโฆษณา</string>
+    <string name="btn_remove_ads_active">ใช้งานแบบไร้โฆษณา</string>
+    <string name="ad_free_dialog_title">ใช้งานแบบไม่มีโฆษณา</string>
+    <string name="ad_free_dialog_subtitle">ลบแบนเนอร์และโฆษณาเต็มหน้าจอทั้งหมดในแอปสร้าง QR โค้ด ยกเลิกได้ทุกเมื่อใน Google Play</string>
+    <string name="ad_free_active_badge">✓ สมาชิกแบบไร้โฆษณาเปิดใช้งานอยู่</string>
+    <string name="ad_free_plan_monthly_title">แพ็กเกจรายเดือน</string>
+    <string name="ad_free_plan_monthly_desc">เรียกเก็บรายเดือน · ต่ออายุอัตโนมัติ</string>
+    <string name="ad_free_price_monthly_default">₩5,000 / เดือน</string>
+    <string name="ad_free_price_monthly_format">%1$s / เดือน</string>
+    <string name="ad_free_plan_yearly_title">แพ็กเกจรายปี</string>
+    <string name="ad_free_plan_yearly_badge" formatted="false">ลด 50%</string>
+    <string name="ad_free_plan_yearly_desc">คุ้มค่าที่สุด · เรียกเก็บรายปี</string>
+    <string name="ad_free_price_yearly_default">₩30,000 / ปี</string>
+    <string name="ad_free_price_yearly_format">%1$s / ปี</string>
+    <string name="ad_free_restore">กู้คืนการซื้อ</string>
+    <string name="ad_free_restore_success">กู้คืนการสมัครแบบไร้โฆษณาแล้ว!</string>
+    <string name="ad_free_restore_none">ไม่พบการสมัครที่ใช้งานอยู่</string>
+    <string name="ad_free_already_active">คุณเปิดใช้งานสมาชิกแบบไร้โฆษณาอยู่แล้ว</string>
+    <string name="ad_free_activated">ขอบคุณ! ลบโฆษณาทั้งหมดเรียบร้อยแล้ว</string>
+    <string name="billing_not_ready">กำลังโหลด Google Play Billing กรุณาลองใหม่ในอีกสักครู่</string>
+</resources>

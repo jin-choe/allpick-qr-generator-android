@@ -20,7 +20,12 @@ object LocaleHelper {
         AppLanguage(tag = "ko", shortLabel = "KO", displayName = "한국어"),
         AppLanguage(tag = "zh", shortLabel = "中文", displayName = "中文 (简体)"),
         AppLanguage(tag = "ja", shortLabel = "日本語", displayName = "日本語"),
-        AppLanguage(tag = "hi", shortLabel = "हिन्दी", displayName = "हिन्दी")
+        AppLanguage(tag = "hi", shortLabel = "हिन्दी", displayName = "हिन्दी"),
+        AppLanguage(tag = "ru", shortLabel = "RU", displayName = "Русский"),
+        AppLanguage(tag = "es", shortLabel = "ES", displayName = "Español"),
+        AppLanguage(tag = "pt", shortLabel = "PT", displayName = "Português"),
+        AppLanguage(tag = "vi", shortLabel = "VI", displayName = "Tiếng Việt"),
+        AppLanguage(tag = "th", shortLabel = "ไทย", displayName = "ไทย")
     )
 
     fun normalizeTag(rawTag: String?): String {
@@ -30,6 +35,11 @@ object LocaleHelper {
             lower.startsWith("zh") -> "zh"
             lower.startsWith("ja") -> "ja"
             lower.startsWith("hi") -> "hi"
+            lower.startsWith("ru") -> "ru"
+            lower.startsWith("es") -> "es"
+            lower.startsWith("pt") -> "pt"
+            lower.startsWith("vi") -> "vi"
+            lower.startsWith("th") -> "th"
             else -> "en"
         }
     }
