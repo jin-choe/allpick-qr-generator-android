@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.qrgenerator"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.3.0"
+        versionCode = 7
+        versionName = "1.3.1"
 
         // Google official AdMob test IDs by default (real IDs injected via CI secrets).
         val admobAppId = System.getenv("ADMOB_APP_ID")?.trim().takeUnless { it.isNullOrEmpty() }
@@ -94,7 +94,7 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     implementation("com.google.android.gms:play-services-ads:24.1.0")
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    implementation("com.android.billingclient:billing-ktx:8.0.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")

@@ -294,8 +294,9 @@ object AdFreeBillingManager {
             .setProductList(listOf(product))
             .build()
 
-        client.queryProductDetailsAsync(params) { billingResult, productDetailsList ->
+        client.queryProductDetailsAsync(params) { billingResult, queryResult ->
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val productDetailsList = queryResult.productDetailsList
                 productDetails = productDetailsList.firstOrNull { it.productId == PRODUCT_ID_AD_FREE }
                     ?: productDetailsList.firstOrNull()
             }
