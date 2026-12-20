@@ -18,13 +18,13 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * Manages AdMob Interstitial Ads with unified pre-use + post-use flow and ad-free bypass:
  * - Skips all ads immediately when AdFreeBillingManager.isAdFree(context) is true.
- * - Pre-use interstitial shows on first use with 0 cooldown, then respects a 30s cooldown,
+ * - Pre-use interstitial shows on first use with 0 cooldown, then respects a 75s cooldown,
  *   waiting up to 2200ms if an ad is still loading so actions never hang.
- * - Post-use interstitial shows after save/scan completion with a 45s cooldown.
+ * - Post-use interstitial shows after save/scan completion with a 90s cooldown.
  */
 object AdManager {
-    private const val PRE_USE_COOLDOWN_MS = 30_000L
-    private const val COOLDOWN_MS = 45_000L
+    private const val PRE_USE_COOLDOWN_MS = 75_000L
+    private const val COOLDOWN_MS = 90_000L
     private const val PRE_USE_WAIT_TIMEOUT_MS = 2_200L
 
     private val mainHandler = Handler(Looper.getMainLooper())

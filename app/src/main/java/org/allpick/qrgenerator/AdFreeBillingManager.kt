@@ -16,6 +16,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**
@@ -33,6 +34,7 @@ object AdFreeBillingManager {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArraySet<(Boolean) -> Unit>()
+    private val pendingConnections = CopyOnWriteArrayList<(Boolean) -> Unit>()
 
     @Volatile
     private var appContext: Context? = null
@@ -255,8 +257,10 @@ object AdFreeBillingManager {
             onConnected?.invoke(true)
             return
         }
+        if (onConnected != null) {
+            pendingConnections.add(onConnected)
+        }
         if (isConnecting) {
-            onConnected?.invoke(false)
             return
         }
         isConnecting = true
@@ -269,7 +273,11 @@ object AdFreeBillingManager {
                         queryProductDetails()
                         appContext?.let { queryActivePurchases(it) }
                     }
-                    onConnected?.invoke(ok)
+                    val callbacks = pendingConnections.toList()
+                    pendingConnections.clear()
+                    for (cb in callbacks) {
+                        cb(ok)
+                    }
                 }
 
                 override fun onBillingServiceDisconnected() {
@@ -278,7 +286,11 @@ object AdFreeBillingManager {
             })
         } catch (_: Throwable) {
             isConnecting = false
-            onConnected?.invoke(false)
+            val callbacks = pendingConnections.toList()
+            pendingConnections.clear()
+            for (cb in callbacks) {
+                cb(false)
+            }
         }
     }
 

@@ -128,7 +128,7 @@ object AdFreeDialog {
             addView(container)
         }
 
-        MaterialAlertDialogBuilder(activity)
+        val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.ad_free_dialog_title)
             .setView(scrollView)
             .setNeutralButton(R.string.ad_free_restore) { _, _ ->
@@ -144,7 +144,18 @@ object AdFreeDialog {
                 }
             }
             .setNegativeButton(R.string.action_close, null)
-            .show()
+            .create()
+
+        val purchaseListener: (Boolean) -> Unit = { nowAdFree ->
+            if (nowAdFree && !isAdFree && dialog.isShowing && !activity.isFinishing && !activity.isDestroyed) {
+                dialog.dismiss()
+            }
+        }
+        AdFreeBillingManager.addListener(purchaseListener)
+        dialog.setOnDismissListener {
+            AdFreeBillingManager.removeListener(purchaseListener)
+        }
+        dialog.show()
     }
 
     private fun buildPlanCard(
@@ -176,10 +187,13 @@ object AdFreeDialog {
             )
             strokeColor = borderColor
             strokeWidth = (if (highlighted) 2 * dp else 1 * dp).toInt()
-            alpha = if (dimmed) 0.65f else 1f
-            isClickable = true
-            isFocusable = true
-            setOnClickListener { onClick() }
+            alpha = if (dimmed) 0.55f else 1f
+            isEnabled = !dimmed
+            isClickable = !dimmed
+            isFocusable = !dimmed
+            if (!dimmed) {
+                setOnClickListener { onClick() }
+            }
         }
 
         val row = LinearLayout(activity).apply {
