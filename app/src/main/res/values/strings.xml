@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">Ad-free subscription is already active.</string>
     <string name="ad_free_activated">Thank you! All ads are now removed.</string>
     <string name="billing_not_ready">Google Play Billing is loading. Please try again in a moment.</string>
+    <string name="billing_purchase_success">Thank you! All ads are now removed.</string>
+    <string name="billing_purchase_pending">Purchase is pending. Ads will be removed once payment completes.</string>
+    <string name="billing_already_owned">Ad-free subscription is already active.</string>
+    <string name="billing_purchase_failed">Could not complete the purchase. Please try again.</string>
+    <string name="btn_manage_subscription">Manage Subscription</string>
 </resources>

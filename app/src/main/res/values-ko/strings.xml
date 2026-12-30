@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">이미 광고 제거 구독을 이용 중입니다.</string>
     <string name="ad_free_activated">감사합니다! 이제 모든 광고가 제거되었습니다.</string>
     <string name="billing_not_ready">Google Play 결제 정보를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.</string>
+    <string name="billing_purchase_success">감사합니다! 이제 모든 광고가 제거되었습니다.</string>
+    <string name="billing_purchase_pending">결제가 대기 중입니다. 결제가 완료되면 광고가 자동으로 제거됩니다.</string>
+    <string name="billing_already_owned">이미 광고 제거 구독을 이용 중입니다.</string>
+    <string name="billing_purchase_failed">결제를 완료하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="btn_manage_subscription">구독 관리</string>
 </resources>

@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">您已开通免广告订阅。</string>
     <string name="ad_free_activated">感谢订阅！所有广告均已移除。</string>
     <string name="billing_not_ready">正在加载 Google Play 计费信息，请稍后再试。</string>
+    <string name="billing_purchase_success">感谢订阅！所有广告均已移除。</string>
+    <string name="billing_purchase_pending">支付处理中，付款完成后将自动移除广告。</string>
+    <string name="billing_already_owned">您已开通免广告订阅。</string>
+    <string name="billing_purchase_failed">无法完成购买，请重试。</string>
+    <string name="btn_manage_subscription">管理订阅</string>
 </resources>

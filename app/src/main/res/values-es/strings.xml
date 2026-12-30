@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">La suscripción sin anuncios ya está activa.</string>
     <string name="ad_free_activated">¡Gracias! Se han eliminado todos los anuncios.</string>
     <string name="billing_not_ready">Google Play Billing se está cargando. Inténtalo de nuevo en un momento.</string>
+    <string name="billing_purchase_success">¡Gracias! Se han eliminado todos los anuncios.</string>
+    <string name="billing_purchase_pending">Compra pendiente. Los anuncios se eliminarán al completarse el pago.</string>
+    <string name="billing_already_owned">La suscripción sin anuncios ya está activa.</string>
+    <string name="billing_purchase_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
+    <string name="btn_manage_subscription">Gestionar suscripción</string>
 </resources>

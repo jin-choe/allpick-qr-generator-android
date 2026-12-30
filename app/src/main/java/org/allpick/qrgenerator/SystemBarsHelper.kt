@@ -52,7 +52,8 @@ object SystemBarsHelper {
                     WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
                 )
                 val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
-                val extraBottom = if (bottomBar == null) {
+                val bottomBarVisible = bottomBar != null && bottomBar.visibility != View.GONE
+                val extraBottom = if (!bottomBarVisible) {
                     maxOf(bars.bottom, ime.bottom)
                 } else {
                     maxOf(0, ime.bottom - bars.bottom)

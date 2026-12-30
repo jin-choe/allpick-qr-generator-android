@@ -27,6 +27,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -53,6 +54,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvHistoryTitle: TextView
     private lateinit var tvEmptyHistory: TextView
     private lateinit var historyContainer: LinearLayout
+    private lateinit var crossPromoContainer: LinearLayout
     private lateinit var adBannerContainer: FrameLayout
 
     private lateinit var btnLanguage: MaterialButton
@@ -98,6 +100,7 @@ class MainActivity : AppCompatActivity() {
     private var centerLogoBitmap: Bitmap? = null
     private var currentPreviewBitmap: Bitmap? = null
     private var adView: AdView? = null
+    private var bannerSetupPending: Boolean = false
 
     private val adFreeListener: (Boolean) -> Unit = { adFree ->
         if (!isFinishing && !isDestroyed) {
@@ -139,7 +142,6 @@ class MainActivity : AppCompatActivity() {
         if (!AdFreeBillingManager.isAdFree(this)) {
             AdManager.preloadInterstitial(this)
         }
-        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {
@@ -156,6 +158,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        bannerSetupPending = false
         AdFreeBillingManager.removeListener(adFreeListener)
         adView?.destroy()
         adView = null
@@ -169,6 +172,7 @@ class MainActivity : AppCompatActivity() {
         tvHistoryTitle = findViewById(R.id.tvHistoryTitle)
         tvEmptyHistory = findViewById(R.id.tvEmptyHistory)
         historyContainer = findViewById(R.id.historyContainer)
+        crossPromoContainer = findViewById(R.id.crossPromoContainer)
         adBannerContainer = findViewById(R.id.adBannerContainer)
 
         btnLanguage = findViewById(R.id.btnLanguage)
@@ -758,10 +762,13 @@ class MainActivity : AppCompatActivity() {
             btnRemoveAds.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#ECFDF5"))
             btnRemoveAds.strokeColor = ColorStateList.valueOf(emerald)
 
+            bannerSetupPending = false
             adView?.destroy()
             adView = null
             adBannerContainer.removeAllViews()
             adBannerContainer.visibility = View.GONE
+            crossPromoContainer.removeAllViews()
+            crossPromoContainer.visibility = View.GONE
         } else {
             val indigo = ContextCompat.getColor(this, R.color.primary_indigo)
             btnRemoveAds.text = getString(R.string.btn_remove_ads)
@@ -770,16 +777,30 @@ class MainActivity : AppCompatActivity() {
             btnRemoveAds.strokeColor = ColorStateList.valueOf(indigo)
 
             adBannerContainer.visibility = View.VISIBLE
-            if (adView == null) {
+            if (adView == null && !bannerSetupPending) {
                 setupBannerAd()
             }
+            if (crossPromoContainer.childCount == 0) {
+                AllpickCrossPromo.attach(this, crossPromoContainer)
+            } else {
+                crossPromoContainer.visibility = View.VISIBLE
+            }
         }
+        ViewCompat.requestApplyInsets(window.decorView)
     }
 
     private fun setupBannerAd() {
-        if (AdFreeBillingManager.isAdFree(this) || BuildConfig.ADMOB_BANNER_ID.isBlank()) return
+        if (AdFreeBillingManager.isAdFree(this) ||
+            BuildConfig.ADMOB_BANNER_ID.isBlank() ||
+            adView != null ||
+            bannerSetupPending
+        ) return
+        bannerSetupPending = true
         adBannerContainer.post {
-            if (AdFreeBillingManager.isAdFree(this) || isFinishing || isDestroyed) return@post
+            bannerSetupPending = false
+            if (isFinishing || isDestroyed || AdFreeBillingManager.isAdFree(this) || adView != null) {
+                return@post
+            }
             try {
                 val adWidthPx = (adBannerContainer.width - adBannerContainer.paddingLeft - adBannerContainer.paddingRight)
                     .takeIf { it > 0 }
@@ -788,6 +809,7 @@ class MainActivity : AppCompatActivity() {
                 val adWidthDp = (adWidthPx / density).toInt().coerceAtLeast(320)
                 val adSize = AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidthDp)
 
+                adView?.destroy()
                 val view = AdView(this).apply {
                     adUnitId = BuildConfig.ADMOB_BANNER_ID
                     setAdSize(adSize)

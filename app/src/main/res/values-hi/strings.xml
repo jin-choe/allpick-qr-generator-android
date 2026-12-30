@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">विज्ञापन-मुक्त सब्सक्रिप्शन पहले से सक्रिय है।</string>
     <string name="ad_free_activated">धन्यवाद! अब सभी विज्ञापन हटा दिए गए हैं।</string>
     <string name="billing_not_ready">Google Play बिलिंग लोड हो रही है। कृपया कुछ देर बाद पुनः प्रयास करें।</string>
+    <string name="billing_purchase_success">धन्यवाद! अब सभी विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_purchase_pending">खरीद लंबित है। भुगतान पूर्ण होते ही विज्ञापन हटा दिए जाएँगे।</string>
+    <string name="billing_already_owned">विज्ञापन-मुक्त सब्सक्रिप्शन पहले से सक्रिय है।</string>
+    <string name="billing_purchase_failed">खरीद पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="btn_manage_subscription">सदस्यता प्रबंधित करें</string>
 </resources>

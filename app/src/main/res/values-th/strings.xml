@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">คุณเปิดใช้งานสมาชิกแบบไร้โฆษณาอยู่แล้ว</string>
     <string name="ad_free_activated">ขอบคุณ! ลบโฆษณาทั้งหมดเรียบร้อยแล้ว</string>
     <string name="billing_not_ready">กำลังโหลด Google Play Billing กรุณาลองใหม่ในอีกสักครู่</string>
+    <string name="billing_purchase_success">ขอบคุณ! ลบโฆษณาทั้งหมดเรียบร้อยแล้ว</string>
+    <string name="billing_purchase_pending">การซื้อรอดำเนินการ โฆษณาจะถูกลบทันทีเมื่อการชำระเงินเสร็จสมบูรณ์</string>
+    <string name="billing_already_owned">คุณเปิดใช้งานสมาชิกแบบไร้โฆษณาอยู่แล้ว</string>
+    <string name="billing_purchase_failed">ไม่สามารถดำเนินการซื้อให้เสร็จสมบูรณ์ได้ โปรดลองอีกครั้ง</string>
+    <string name="btn_manage_subscription">จัดการการสมัครสมาชิก</string>
 </resources>

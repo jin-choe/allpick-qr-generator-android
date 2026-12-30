@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">Подписка без рекламы уже активна.</string>
     <string name="ad_free_activated">Спасибо! Вся реклама отключена.</string>
     <string name="billing_not_ready">Загрузка Google Play Billing. Повторите попытку через секунду.</string>
+    <string name="billing_purchase_success">Спасибо! Вся реклама отключена.</string>
+    <string name="billing_purchase_pending">Покупка в обработке. Реклама исчезнет сразу после завершения оплаты.</string>
+    <string name="billing_already_owned">Подписка без рекламы уже активна.</string>
+    <string name="billing_purchase_failed">Не удалось завершить покупку. Попробуйте ещё раз.</string>
+    <string name="btn_manage_subscription">Управление подпиской</string>
 </resources>

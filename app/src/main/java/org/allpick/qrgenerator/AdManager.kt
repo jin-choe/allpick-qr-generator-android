@@ -46,6 +46,12 @@ object AdManager {
         return (Build.FINGERPRINT ?: "").contains("robolectric", ignoreCase = true)
     }
 
+    fun clearCachedAd() {
+        interstitialAd = null
+        isLoading = false
+        notifyWaiters(null)
+    }
+
     fun preloadInterstitial(context: Context) {
         if (isRobolectric()) return
         if (BuildConfig.ADMOB_INTERSTITIAL_ID.isBlank()) return

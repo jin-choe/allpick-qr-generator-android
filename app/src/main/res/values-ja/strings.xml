@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">すでに広告非表示プランをご利用中です。</string>
     <string name="ad_free_activated">ありがとうございます！すべての広告が非表示になりました。</string>
     <string name="billing_not_ready">Google Playの課金情報を読み込み中です。しばらくしてから再度お試しください。</string>
+    <string name="billing_purchase_success">ありがとうございます！すべての広告が非表示になりました。</string>
+    <string name="billing_purchase_pending">お支払いが保留中です。完了次第、広告が非表示になります。</string>
+    <string name="billing_already_owned">すでに広告非表示プランをご利用中です。</string>
+    <string name="billing_purchase_failed">購入を完了できませんでした。もう一度お試しください。</string>
+    <string name="btn_manage_subscription">サブスクリプションを管理</string>
 </resources>

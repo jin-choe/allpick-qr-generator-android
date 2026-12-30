@@ -146,4 +146,9 @@
     <string name="ad_free_already_active">Gói không quảng cáo đã được kích hoạt.</string>
     <string name="ad_free_activated">Cảm ơn bạn! Toàn bộ quảng cáo đã được gỡ bỏ.</string>
     <string name="billing_not_ready">Đang tải Google Play Billing. Vui lòng thử lại sau giây lát.</string>
+    <string name="billing_purchase_success">Cảm ơn bạn! Toàn bộ quảng cáo đã được gỡ bỏ.</string>
+    <string name="billing_purchase_pending">Giao dịch đang chờ xử lý. Quảng cáo sẽ biến mất ngay khi thanh toán hoàn tất.</string>
+    <string name="billing_already_owned">Gói không quảng cáo đã được kích hoạt.</string>
+    <string name="billing_purchase_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại.</string>
+    <string name="btn_manage_subscription">Quản lý gói đăng ký</string>
 </resources>
